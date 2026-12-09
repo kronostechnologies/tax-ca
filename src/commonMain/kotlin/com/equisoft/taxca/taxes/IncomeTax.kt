@@ -432,9 +432,18 @@ fun getTotalTaxAmount(
     grossIncome: Double,
     inflationRate: Double = 0.0,
     yearsToInflate: Double = 0.0,
+): Double = getTotalTaxAmount(provincialCode, grossIncome, inflationRate, yearsToInflate, 0.0, 0.0)
+
+fun getTotalTaxAmount(
+    provincialCode: Jurisdiction,
+    grossIncome: Double,
+    inflationRate: Double = 0.0,
+    yearsToInflate: Double = 0.0,
+    provincialTaxCredits: Double = 0.0,
+    federalTaxCredits: Double = 0.0,
 ): Double {
-    val provTax = getProvincialTaxAmount(provincialCode, grossIncome, inflationRate, yearsToInflate)
-    val fedTax = getFederalTaxAmount(provincialCode, grossIncome, inflationRate, yearsToInflate)
+    val provTax = getProvincialTaxAmount(provincialCode, grossIncome, inflationRate, yearsToInflate, provincialTaxCredits)
+    val fedTax = getFederalTaxAmount(provincialCode, grossIncome, inflationRate, yearsToInflate, federalTaxCredits)
     return max(provTax, 0.0) + max(fedTax, 0.0)
 }
 
@@ -443,9 +452,18 @@ fun getEffectiveRate(
     income: Double,
     inflationRate: Double = 0.0,
     yearsToInflate: Double = 0.0,
+): Double = getEffectiveRate(province, income, inflationRate, yearsToInflate, 0.0, 0.0)
+
+fun getEffectiveRate(
+    province: Jurisdiction,
+    income: Double,
+    inflationRate: Double = 0.0,
+    yearsToInflate: Double = 0.0,
+    provincialTaxCredits: Double = 0.0,
+    federalTaxCredits: Double = 0.0,
 ): Double {
     if (income <= 0) {
         return 0.0
     }
-    return getTotalTaxAmount(province, income, inflationRate, yearsToInflate) / income
+    return getTotalTaxAmount(province, income, inflationRate, yearsToInflate, provincialTaxCredits, federalTaxCredits) / income
 }
