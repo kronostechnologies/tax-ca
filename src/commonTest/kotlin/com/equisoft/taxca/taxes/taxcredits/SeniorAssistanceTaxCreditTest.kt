@@ -1,4 +1,4 @@
-package com.equisoft.taxca.taxes.taxCredits
+package com.equisoft.taxca.taxes.taxcredits
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

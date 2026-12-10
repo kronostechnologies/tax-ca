@@ -5,7 +5,7 @@ Sources
 Revised
     2026-12-09
 */
-package com.equisoft.taxca.taxes.taxCredits
+package com.equisoft.taxca.taxes.taxcredits
 
 object SeniorAssistanceTaxCredit {
     data class ReductionThreshold(
