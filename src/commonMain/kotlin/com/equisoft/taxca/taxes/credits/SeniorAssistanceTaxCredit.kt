@@ -7,17 +7,24 @@ Revised
 */
 package com.equisoft.taxca.taxes.credits
 
-object SeniorAssistanceTaxCredit {
-    data class ReductionThreshold(
-        val withSpouse: Double,
-        val withoutSpouse: Double,
-    )
+data class SeniorAssistanceReductionThreshold(
+    val withSpouse: Double,
+    val withoutSpouse: Double,
+)
 
-    const val maximumAmount: Double = 2000.0
-    val reductionThreshold: ReductionThreshold = ReductionThreshold(
+data class SeniorAssistanceTaxCredit(
+    val maximumAmount: Double,
+    val reductionThreshold: SeniorAssistanceReductionThreshold,
+    val reductionRate: Double,
+    val eligibilityAge: Int,
+)
+
+val SeniorAssistance: SeniorAssistanceTaxCredit = SeniorAssistanceTaxCredit(
+    maximumAmount = 2000.0,
+    reductionThreshold = SeniorAssistanceReductionThreshold(
         withSpouse = 46200.0,
         withoutSpouse = 28405.0,
-    )
-    const val reductionRate: Double = 0.0547
-    const val eligibilityAge: Int = 70
-}
+    ),
+    reductionRate = 0.0547,
+    eligibilityAge = 70,
+)
