@@ -27,6 +27,7 @@ import {
     getFederalBasicPersonalAmount,
     getMonthsDiff,
     getRate,
+    getTotalTaxAmount,
     getTotalMaxMarginalRate,
     IPF,
     LIFE_EXPECTANCY,
@@ -76,6 +77,8 @@ const eiRate: number = EI.PREMIUM_RATES.CA;
 const qpipMax: number = QPIP.MAX_INSURABLE_EARNINGS;
 const eligibleGrossUp: number = ELIGIBLE_DIVIDEND.GROSS_UP + NON_ELIGIBLE_DIVIDEND.GROSS_UP;
 const effective: number = getEffectiveRate(province, 100000, 0.02, 10);
+const effectiveWithCredits: number = getEffectiveRate(province, 100000, 0.02, 10, 2000, 1000);
+const totalWithCredits: number = getTotalTaxAmount(province, 100000, 0.02, 10, 2000, 1000);
 const maxMarginal: number = getTotalMaxMarginalRate(province);
 const federalBpa: number = getFederalBasicPersonalAmount(100000, 0.02, 10);
 const rate: number = getRate([{ FROM: 0, TO: 50000, RATE: 0.15 }], 40000, 0, 0);
@@ -105,7 +108,7 @@ const rounded: number = roundToPrecision(1.2345, 2);
 export const witness = {
     province, federal, fromNames, byProvince, byJurisdiction, inflation, deprecatedAlias,
     maleLifeExpectancy, increaseFactor, rules, earnings, rates, ympeHistory, cppFactor,
-    oasAmount, dbMax, qcBracketRate, bpa, eiRate, qpipMax, eligibleGrossUp, effective,
+    oasAmount, dbMax, qcBracketRate, bpa, eiRate, qpipMax, eligibleGrossUp, effective, effectiveWithCredits, totalWithCredits,
     maxMarginal, federalBpa, rate, taxableGains, unlockable, convertible, conversionRules,
     rrspMax, tfsaMax, respMax, beneficiary, cesgGrant, clbAmount, qesi, bctesg, months, age,
     clamped, rounded,

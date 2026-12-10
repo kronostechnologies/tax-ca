@@ -32,7 +32,12 @@ console.log('QC first bracket rate:', TAX_BRACKETS.QC.RATES[0].RATE);
 
 const province: ProvinceCode = 'QC';
 const rate = getEffectiveRate(province, 100_000, 0.02, 10);
+const rateWithCredits = getEffectiveRate(province, 100_000, 0.02, 10, 2_000, 1_000);
 ```
+
+The final optional arguments are provincial and federal tax credits, in dollars; each
+defaults to zero. Credits reduce the corresponding tax amount, which is capped at zero
+per jurisdiction; excess credits are not refundable through this calculation.
 
 The npm package continues the historical TypeScript library's export names, object
 shapes, and function signatures. Its TypeScript declarations are checked against the
