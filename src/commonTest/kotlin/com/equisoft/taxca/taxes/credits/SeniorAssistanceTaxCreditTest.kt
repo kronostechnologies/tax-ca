@@ -5,11 +5,11 @@ import kotlin.test.assertEquals
 
 class SeniorAssistanceTaxCreditTest {
     @Test
-    fun exposes2026Parameters() {
+    fun exposes2027Parameters() {
         assertEquals(2000.0, SeniorAssistance.maximumAmount)
-        assertEquals(46200.0, SeniorAssistance.reductionThreshold.withSpouse)
-        assertEquals(28405.0, SeniorAssistance.reductionThreshold.withoutSpouse)
-        assertEquals(0.0547, SeniorAssistance.reductionRate)
+        assertEquals(47655.0, SeniorAssistance.reductionThreshold.withSpouse)
+        assertEquals(29300.0, SeniorAssistance.reductionThreshold.withoutSpouse)
+        assertEquals(0.0558, SeniorAssistance.reductionRate)
         assertEquals(70, SeniorAssistance.eligibilityAge)
     }
 }

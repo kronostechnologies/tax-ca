@@ -3,7 +3,7 @@ Sources
     https://www.quebec.ca/gouvernement/ministeres-organismes/finances/publications#c321883
 
 Revised
-    2026-12-09
+    2026-12-14
 */
 package com.equisoft.taxca.taxes.credits
 
@@ -22,9 +22,9 @@ data class SeniorAssistanceTaxCredit(
 val SeniorAssistance: SeniorAssistanceTaxCredit = SeniorAssistanceTaxCredit(
     maximumAmount = 2000.0,
     reductionThreshold = SeniorAssistanceReductionThreshold(
-        withSpouse = 46200.0,
-        withoutSpouse = 28405.0,
+        withSpouse = 47655.0,
+        withoutSpouse = 29300.0,
     ),
-    reductionRate = 0.0547,
+    reductionRate = 0.0558,
     eligibilityAge = 70,
 )
