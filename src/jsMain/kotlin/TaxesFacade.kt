@@ -10,10 +10,10 @@
 
 import com.equisoft.taxca.interop.basicPersonalAmountToJs
 import com.equisoft.taxca.misc.Jurisdiction
-import com.equisoft.taxca.taxes.DividendTaxCreditRate as CommonDividendTaxCreditRate
-import com.equisoft.taxca.taxes.EligibleDividend
+import com.equisoft.taxca.taxes.credits.DividendTaxCreditRate as CommonDividendTaxCreditRate
+import com.equisoft.taxca.taxes.credits.EligibleDividend
+import com.equisoft.taxca.taxes.credits.NonEligibleDividend
 import com.equisoft.taxca.taxes.Ei
-import com.equisoft.taxca.taxes.NonEligibleDividend
 import com.equisoft.taxca.taxes.Qpip
 import com.equisoft.taxca.taxes.Rate as CommonRate
 import com.equisoft.taxca.taxes.TaxBracket as CommonTaxBracket

@@ -6,7 +6,7 @@ Sources
 Revised
     2025-12-22
 */
-package com.equisoft.taxca.taxes
+package com.equisoft.taxca.taxes.credits
 
 import com.equisoft.taxca.misc.Jurisdiction
 
