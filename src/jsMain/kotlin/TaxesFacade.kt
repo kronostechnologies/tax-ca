@@ -13,6 +13,7 @@ import com.equisoft.taxca.misc.Jurisdiction
 import com.equisoft.taxca.taxes.credits.DividendTaxCreditRate as CommonDividendTaxCreditRate
 import com.equisoft.taxca.taxes.credits.EligibleDividend
 import com.equisoft.taxca.taxes.credits.NonEligibleDividend
+import com.equisoft.taxca.taxes.credits.SeniorAssistance
 import com.equisoft.taxca.taxes.Ei
 import com.equisoft.taxca.taxes.Qpip
 import com.equisoft.taxca.taxes.Rate as CommonRate
@@ -390,3 +391,20 @@ val NON_ELIGIBLE_DIVIDEND: dynamic = dividendTaxCreditRateToJs(NonEligibleDivide
 
 @JsExport
 val ELIGIBLE_DIVIDEND: dynamic = dividendTaxCreditRateToJs(EligibleDividend)
+
+// ----- senior-assistance-tax-credit -----
+
+private fun buildSeniorAssistance(): dynamic {
+    val obj = js("{}")
+    obj.MAXIMUM_AMOUNT = SeniorAssistance.maximumAmount
+    val reductionThreshold = js("{}")
+    reductionThreshold.WITH_SPOUSE = SeniorAssistance.reductionThreshold.withSpouse
+    reductionThreshold.WITHOUT_SPOUSE = SeniorAssistance.reductionThreshold.withoutSpouse
+    obj.REDUCTION_THRESHOLD = reductionThreshold
+    obj.REDUCTION_RATE = SeniorAssistance.reductionRate
+    obj.ELIGIBILITY_AGE = SeniorAssistance.eligibilityAge
+    return obj
+}
+
+@JsExport
+val SENIOR_ASSISTANCE: dynamic = buildSeniorAssistance()

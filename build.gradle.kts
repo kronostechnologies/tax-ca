@@ -79,6 +79,7 @@ val dtsConstTypes = mapOf(
     "QPIP" to "QuebecParentalInsurancePlan",
     "NON_ELIGIBLE_DIVIDEND" to "DividendTaxCreditRate",
     "ELIGIBLE_DIVIDEND" to "DividendTaxCreditRate",
+    "SENIOR_ASSISTANCE" to "SeniorAssistanceTaxCredit",
 )
 
 // Exact-line signature patches (legacy signatures; overlay declares the types).

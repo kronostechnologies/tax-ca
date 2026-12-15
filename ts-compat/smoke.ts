@@ -45,6 +45,7 @@ import {
     RESP,
     roundToPrecision,
     RRSP,
+    SENIOR_ASSISTANCE,
     TAX_BRACKETS,
     TFSA,
     TuitionFees,
@@ -90,6 +91,8 @@ const convertible: boolean = canConvert(FEDERAL_CODE, 55);
 const conversionRules = getConversionRules(province);
 const rrspMax: number = RRSP.MAX_CONTRIBUTION;
 const tfsaMax: number = TFSA.MAX_CONTRIBUTION;
+const seniorAssistanceMax: number = SENIOR_ASSISTANCE.MAXIMUM_AMOUNT;
+const seniorAssistanceThreshold: number = SENIOR_ASSISTANCE.REDUCTION_THRESHOLD.WITHOUT_SPOUSE;
 
 // RESP
 const respMax: number = RESP.MAX_CONTRIBUTION;
@@ -111,5 +114,5 @@ export const witness = {
     oasAmount, dbMax, qcBracketRate, bpa, eiRate, qpipMax, eligibleGrossUp, effective, effectiveWithCredits, totalWithCredits,
     maxMarginal, federalBpa, rate, taxableGains, unlockable, convertible, conversionRules,
     rrspMax, tfsaMax, respMax, beneficiary, cesgGrant, clbAmount, qesi, bctesg, months, age,
-    clamped, rounded,
+    seniorAssistanceMax, seniorAssistanceThreshold, clamped, rounded,
 };
