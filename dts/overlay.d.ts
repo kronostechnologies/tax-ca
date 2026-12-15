@@ -352,6 +352,18 @@ export type DividendTaxCreditRate = {
     [key in ProvinceCode | FederalCode]: number;
 };
 
+export interface SeniorAssistanceReductionThreshold {
+    WITH_SPOUSE: number;
+    WITHOUT_SPOUSE: number;
+}
+
+export interface SeniorAssistanceTaxCredit {
+    MAXIMUM_AMOUNT: number;
+    REDUCTION_THRESHOLD: SeniorAssistanceReductionThreshold;
+    REDUCTION_RATE: number;
+    ELIGIBILITY_AGE: number;
+}
+
 export interface PremiumRate {
     CA: number;
     QC: number;
