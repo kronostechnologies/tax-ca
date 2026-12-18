@@ -15,6 +15,20 @@ class SavingsGrantTest {
     )
 
     @Test
+    fun shouldApplyPublished2026IncomeThresholdsToAdditionalCesg() {
+        val cases = listOf(
+            58523.0 to 600.0,
+            58524.0 to 550.0,
+            117045.0 to 550.0,
+            117046.0 to 500.0,
+        )
+
+        for ((income, expectedGrant) in cases) {
+            assertEquals(expectedGrant, savingsGrant.getTotalForAYear(income, 2500.0), "Income: $income")
+        }
+    }
+
+    @Test
     fun shouldReturnZeroIfTotalGrantAlreadyGivenIsGreaterThanOrEqualToMaxGrant() {
         val income = 50000.0
         val contribution = 2000.0

@@ -7,6 +7,6 @@ import kotlin.test.assertEquals
 class DefinedBenefitPensionPlanViewsTest {
     @Test
     fun bigDecimalViewPreservesDecimalLiteral() {
-        assertEquals(BigDecimal("3932.22"), DefinedBenefit.maxContributionDecimal)
+        assertEquals(BigDecimal("4043.33"), DefinedBenefit.maxContributionDecimal)
     }
 }

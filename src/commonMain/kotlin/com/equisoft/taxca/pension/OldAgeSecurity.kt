@@ -3,9 +3,10 @@ Sources
     https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security/benefit-amount.html
     https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security/recovery-tax.html
     https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security/benefit-amount.html (delay bonus)
+    https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html
 
 Revised
-    2026-11-16
+    2026-12-18
 */
 
 package com.equisoft.taxca.pension
@@ -225,13 +226,17 @@ val Oas: OldAgeSecurity = OldAgeSecurity(
     increase = OasIncrease(
         age = 75,
         rate = 0.1,
+        // Maximum repayment threshold for 2026 income, age 75 and over.
         repaymentMax = 161320.00,
     ),
+    // October to December 2026; the 2027 quarterly amount has not yet been published.
     monthlyPaymentMax = 762.50,
     monthlyDelayBonus = 0.006,
     repayment = Repayment(
+        // Maximum repayment threshold for 2026 income, ages 65 to 74.
         max = 155320.00,
-        min = 95323.00,
+        // Minimum repayment threshold for 2027 income.
+        min = 97801.00,
         ratio = 0.15,
     ),
 )

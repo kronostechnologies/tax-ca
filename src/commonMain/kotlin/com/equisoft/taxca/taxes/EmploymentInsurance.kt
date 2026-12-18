@@ -1,12 +1,12 @@
 /*
 Sources
-    https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/ei-employers/premium-reduction-program/2026-maximum-insurable-earnings.html
+    https://www.canada.ca/en/employment-social-development/news/2026/09/canada-employment-insurance-commission-confirms-2027-employment-insurance-premium-rate.html
 
 Notes
     The URL is based on a specific year.
 
 Revised
-    2025-12-22
+    2026-12-18
  */
 package com.equisoft.taxca.taxes
 
@@ -21,9 +21,9 @@ data class EmploymentInsurance(
 )
 
 val Ei: EmploymentInsurance = EmploymentInsurance(
-    maxInsurableEarnings = 68900.0,
+    maxInsurableEarnings = 70800.0,
     premiumRates = PremiumRate(
-        ca = 0.0163,
-        qc = 0.013,
+        ca = 0.0164,
+        qc = 0.0129,
     ),
 )

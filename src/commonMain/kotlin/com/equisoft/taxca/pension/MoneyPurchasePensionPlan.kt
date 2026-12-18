@@ -3,7 +3,7 @@ Sources
     https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html
 
 Revised
-    2026-01-06
+    2026-12-18
  */
 
 package com.equisoft.taxca.pension
@@ -13,5 +13,5 @@ data class MoneyPurchasePensionPlan(
 )
 
 val MoneyPurchase: MoneyPurchasePensionPlan = MoneyPurchasePensionPlan(
-    maxContribution = 35390.0,
+    maxContribution = 36390.0,
 )
