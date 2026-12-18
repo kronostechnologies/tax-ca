@@ -3,10 +3,13 @@ Sources
     https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html
     https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html
     https://www.canada.ca/en/services/benefits/publicpensions/cpp/payment-amounts.html
+    https://www.canada.ca/en/services/benefits/publicpensions/cpp/receive-benefits/consumer-price-index.html
+    https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2024-quarterly-january-march.html
+    https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2025-quarterly-january-march.html
     Decomissionned https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security/cpp-price.html
 
 Revised
-    2026-01-05
+    2026-12-18
 */
 
 package com.equisoft.taxca.pension
@@ -21,18 +24,19 @@ val Cpp: PublicPensionPlan = PublicPensionPlan(
     pensionableEarnings = PensionableEarnings(
         basicExemption = 3500.0,
         // Year's maximum pensionable earnings (YMPE)
-        ympe = 74600.0,
+        ympe = 76700.0,
         // Average YMPE of the last 5 year (including current year)
-        ympeAvg5 = 69180.0,
+        ympeAvg5 = 71540.0,
         // Year's additional maximum pensionable earnings (YAMPE)
-        yampe = 85000.0,
+        yampe = 87400.0,
         // Year's additional maximum pensionable earnings (YAMPE) of the last 5 year (including current year)
         // YMPE growth factor of a specific year is used to project YAMPE of that specific year + rounded,
         // to stay conservative in our projections.
+        // 2026 five-year average retained; the projected 2023 component is not documented.
         yampeAvg5 = 75985.0,
     ),
     contributionRates = ContributionRates(
-        base = 0.0595,
+        base = 0.0575,
         enhancementStep2 = 0.04,
     ),
     deathBenefit = DeathBenefit(rate = 0.5),
@@ -67,7 +71,10 @@ val Cpp: PublicPensionPlan = PublicPensionPlan(
         2021 to 0.010,
         2022 to 0.027,
         2023 to 0.065,
-        // Decommissionned functionnality
+        2024 to 0.044,
+        2025 to 0.026,
+        2026 to 0.020,
+        2027 to 0.027,
     ),
     maxIncome = mapOf(
         1966 to 5000.0,
@@ -131,8 +138,10 @@ val Cpp: PublicPensionPlan = PublicPensionPlan(
         2024 to 68500.0,
         2025 to 71300.0,
         2026 to 74600.0,
+        2027 to 76700.0,
     ),
     maxPension = MaxPension(
+        // The published CPP benefit amounts are for 2026.
         retirement = 18091.80, // Max amount at age 65
         combinedRetirementSurvivor = 18378.72,
         deathBenefit = 2500.0,

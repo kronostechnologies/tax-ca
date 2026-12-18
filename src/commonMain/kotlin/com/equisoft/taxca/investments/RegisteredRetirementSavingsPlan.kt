@@ -6,7 +6,7 @@ Note
     Must use RRSP dollar limit and not DB limit
 
 Revised
-    2025-12-22
+    2026-12-18
 */
 
 package com.equisoft.taxca.investments
@@ -26,5 +26,5 @@ val Rrsp: RegisteredRetirementSavingsPlan = RegisteredRetirementSavingsPlan(
         min = 0,
         max = 71,
     ),
-    maxContribution = 33810.0,
+    maxContribution = 35390.0,
 )
