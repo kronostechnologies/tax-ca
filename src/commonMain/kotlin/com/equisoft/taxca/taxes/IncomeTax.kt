@@ -3,9 +3,11 @@ Sources
     https://www.taxtips.ca/marginal-tax-rates-in-canada.htm
     Abattement QC: http://www.cra-arc.gc.ca/tx/ndvdls/tpcs/ncm-tx/rtrn/cmpltng/ddctns/lns409-485/440-fra.html
     Yukon: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/income-tax/reducing-remuneration-subject-income-tax.html
+    2027 Canada, provinces and territories (except Quebec): https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+    2027 Quebec: https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/
 
 Revised
-    2025-12-22
+    2026-12-18
 */
 package com.equisoft.taxca.taxes
 
@@ -43,13 +45,13 @@ val TaxBrackets: Map<Jurisdiction, TaxBracket> = mapOf(
     Jurisdiction.CA to TaxBracket(
         abatement = 0.0,
         taxCreditRate = 0.14,
-        basicPersonalAmount = BasicPersonalAmount(min = 14829.0, max = 16452.0, isRange = true),
+        basicPersonalAmount = BasicPersonalAmount(min = 15214.0, max = 16879.0, isRange = true),
         rates = listOf(
-            Rate(0.0, 58523.0, 0.14),
-            Rate(58523.0, 117045.0, 0.205),
-            Rate(117045.0, 181440.0, 0.26),
-            Rate(181440.0, 258482.0, 0.29),
-            Rate(258482.0, 999999999.0, 0.33),
+            Rate(0.0, 60044.0, 0.14),
+            Rate(60044.0, 120088.0, 0.205),
+            Rate(120088.0, 186157.0, 0.26),
+            Rate(186157.0, 265203.0, 0.29),
+            Rate(265203.0, 999999999.0, 0.33),
         ),
         surtaxRates = listOf(
             Rate(0.0, 999999999.0, 0.0),
@@ -58,14 +60,14 @@ val TaxBrackets: Map<Jurisdiction, TaxBracket> = mapOf(
     Jurisdiction.AB to TaxBracket(
         abatement = 0.0,
         taxCreditRate = 0.08,
-        basicPersonalAmount = BasicPersonalAmount(22769.0),
+        basicPersonalAmount = BasicPersonalAmount(23225.0),
         rates = listOf(
-            Rate(0.0, 61200.0, 0.08),
-            Rate(61200.0, 154259.0, 0.10),
-            Rate(154259.0, 185111.0, 0.12),
-            Rate(185111.0, 246813.0, 0.13),
-            Rate(246813.0, 370220.0, 0.14),
-            Rate(370220.0, 999999999.0, 0.15),
+            Rate(0.0, 62424.0, 0.08),
+            Rate(62424.0, 157344.0, 0.10),
+            Rate(157344.0, 188813.0, 0.12),
+            Rate(188813.0, 251750.0, 0.13),
+            Rate(251750.0, 377625.0, 0.14),
+            Rate(377625.0, 999999999.0, 0.15),
         ),
         surtaxRates = listOf(
             Rate(0.0, 999999999.0, 0.0),
@@ -73,10 +75,10 @@ val TaxBrackets: Map<Jurisdiction, TaxBracket> = mapOf(
     ),
     Jurisdiction.BC to TaxBracket(
         abatement = 0.0,
-        taxCreditRate = 0.0506,
+        taxCreditRate = 0.056,
         basicPersonalAmount = BasicPersonalAmount(13216.0),
         rates = listOf(
-            Rate(0.0, 50363.0, 0.0506),
+            Rate(0.0, 50363.0, 0.056),
             Rate(50363.0, 100728.0, 0.077),
             Rate(100728.0, 115648.0, 0.105),
             Rate(115648.0, 140430.0, 0.1229),
@@ -104,12 +106,12 @@ val TaxBrackets: Map<Jurisdiction, TaxBracket> = mapOf(
     Jurisdiction.NB to TaxBracket(
         abatement = 0.0,
         taxCreditRate = 0.094,
-        basicPersonalAmount = BasicPersonalAmount(13664.0),
+        basicPersonalAmount = BasicPersonalAmount(14019.0),
         rates = listOf(
-            Rate(0.0, 52333.0, 0.0940),
-            Rate(52333.0, 104666.0, 0.14),
-            Rate(104666.0, 193861.0, 0.16),
-            Rate(193861.0, 999999999.0, 0.195),
+            Rate(0.0, 53693.0, 0.0940),
+            Rate(53693.0, 107388.0, 0.14),
+            Rate(107388.0, 198902.0, 0.16),
+            Rate(198902.0, 999999999.0, 0.195),
         ),
         surtaxRates = listOf(
             Rate(0.0, 999999999.0, 0.0),
@@ -118,16 +120,16 @@ val TaxBrackets: Map<Jurisdiction, TaxBracket> = mapOf(
     Jurisdiction.NL to TaxBracket(
         abatement = 0.0,
         taxCreditRate = 0.087,
-        basicPersonalAmount = BasicPersonalAmount(11188.0),
+        basicPersonalAmount = BasicPersonalAmount(15495.0),
         rates = listOf(
-            Rate(0.0, 44678.0, 0.087),
-            Rate(44678.0, 89354.0, 0.145),
-            Rate(89354.0, 159528.0, 0.158),
-            Rate(159528.0, 223340.0, 0.178),
-            Rate(223340.0, 285319.0, 0.198),
-            Rate(285319.0, 570638.0, 0.208),
-            Rate(570638.0, 1141275.0, 0.213),
-            Rate(1141275.0, 999999999.0, 0.218),
+            Rate(0.0, 46152.0, 0.087),
+            Rate(46152.0, 92303.0, 0.145),
+            Rate(92303.0, 164792.0, 0.158),
+            Rate(164792.0, 230710.0, 0.178),
+            Rate(230710.0, 294734.0, 0.198),
+            Rate(294734.0, 589469.0, 0.208),
+            Rate(589469.0, 1178938.0, 0.213),
+            Rate(1178938.0, 999999999.0, 0.218),
         ),
         surtaxRates = listOf(
             Rate(0.0, 999999999.0, 0.0),
@@ -136,13 +138,13 @@ val TaxBrackets: Map<Jurisdiction, TaxBracket> = mapOf(
     Jurisdiction.NS to TaxBracket(
         abatement = 0.0,
         taxCreditRate = 0.0879,
-        basicPersonalAmount = BasicPersonalAmount(11932.0),
+        basicPersonalAmount = BasicPersonalAmount(12350.0),
         rates = listOf(
-            Rate(0.0, 30995.0, 0.0879),
-            Rate(30995.0, 61991.0, 0.1495),
-            Rate(61991.0, 97417.0, 0.1667),
-            Rate(97417.0, 157124.0, 0.175),
-            Rate(157124.0, 999999999.0, 0.21),
+            Rate(0.0, 32080.0, 0.0879),
+            Rate(32080.0, 64160.0, 0.1495),
+            Rate(64160.0, 100827.0, 0.1667),
+            Rate(100827.0, 162624.0, 0.175),
+            Rate(162624.0, 999999999.0, 0.21),
         ),
         surtaxRates = listOf(
             Rate(0.0, 999999999.0, 0.0),
@@ -156,8 +158,9 @@ val TaxBrackets: Map<Jurisdiction, TaxBracket> = mapOf(
             Rate(0.0, 33928.0, 0.095),
             Rate(33928.0, 65820.0, 0.1347),
             Rate(65820.0, 106890.0, 0.166),
-            Rate(106890.0, 142250.0, 0.1762),
-            Rate(142250.0, 999999999.0, 0.19),
+            Rate(106890.0, 142520.0, 0.1762),
+            Rate(142520.0, 200000.0, 0.19),
+            Rate(200000.0, 999999999.0, 0.20),
         ),
         surtaxRates = listOf(
             Rate(0.0, 999999999.0, 0.0),
@@ -166,29 +169,29 @@ val TaxBrackets: Map<Jurisdiction, TaxBracket> = mapOf(
     Jurisdiction.ON to TaxBracket(
         abatement = 0.0,
         taxCreditRate = 0.0505,
-        basicPersonalAmount = BasicPersonalAmount(12989.0),
+        basicPersonalAmount = BasicPersonalAmount(13261.0),
         rates = listOf(
-            Rate(0.0, 53891.0, 0.0505),
-            Rate(53891.0, 107785.0, 0.0915),
-            Rate(107785.0, 150000.0, 0.1116),
+            Rate(0.0, 55023.0, 0.0505),
+            Rate(55023.0, 110049.0, 0.0915),
+            Rate(110049.0, 150000.0, 0.1116),
             Rate(150000.0, 220000.0, 0.1216),
             Rate(220000.0, 999999999.0, 0.1316),
         ),
         surtaxRates = listOf(
-            Rate(0.0, 5818.0, 0.0),
-            Rate(5818.0, 7446.0, 0.20),
-            Rate(7446.0, 999999999.0, 0.56), // 0.20 + 0.36
+            Rate(0.0, 5940.0, 0.0),
+            Rate(5940.0, 7603.0, 0.20),
+            Rate(7603.0, 999999999.0, 0.56), // 0.20 + 0.36
         ),
     ),
     Jurisdiction.QC to TaxBracket(
         abatement = 0.165,
         taxCreditRate = 0.14,
-        basicPersonalAmount = BasicPersonalAmount(18952.0),
+        basicPersonalAmount = BasicPersonalAmount(19549.0),
         rates = listOf(
-            Rate(0.0, 54345.0, 0.14),
-            Rate(54345.0, 108680.0, 0.19),
-            Rate(108680.0, 132245.0, 0.24),
-            Rate(132245.0, 999999999.0, 0.2575),
+            Rate(0.0, 56055.0, 0.14),
+            Rate(56055.0, 112105.0, 0.19),
+            Rate(112105.0, 136410.0, 0.24),
+            Rate(136410.0, 999999999.0, 0.2575),
         ),
         surtaxRates = listOf(
             Rate(0.0, 999999999.0, 0.0),
@@ -197,11 +200,11 @@ val TaxBrackets: Map<Jurisdiction, TaxBracket> = mapOf(
     Jurisdiction.SK to TaxBracket(
         abatement = 0.0,
         taxCreditRate = 0.105,
-        basicPersonalAmount = BasicPersonalAmount(20381.0),
+        basicPersonalAmount = BasicPersonalAmount(21411.0),
         rates = listOf(
-            Rate(0.0, 54532.0, 0.105),
-            Rate(54532.0, 155805.0, 0.125),
-            Rate(155805.0, 999999999.0, 0.145),
+            Rate(0.0, 55950.0, 0.105),
+            Rate(55950.0, 159856.0, 0.125),
+            Rate(159856.0, 999999999.0, 0.145),
         ),
         surtaxRates = listOf(
             Rate(0.0, 999999999.0, 0.0),
@@ -210,12 +213,12 @@ val TaxBrackets: Map<Jurisdiction, TaxBracket> = mapOf(
     Jurisdiction.NT to TaxBracket(
         abatement = 0.0,
         taxCreditRate = 0.059,
-        basicPersonalAmount = BasicPersonalAmount(18198.0),
+        basicPersonalAmount = BasicPersonalAmount(18672.0),
         rates = listOf(
-            Rate(0.0, 53003.0, 0.059),
-            Rate(53003.0, 106009.0, 0.086),
-            Rate(106009.0, 172346.0, 0.122),
-            Rate(172346.0, 999999999.0, 0.1405),
+            Rate(0.0, 54381.0, 0.059),
+            Rate(54381.0, 108765.0, 0.086),
+            Rate(108765.0, 176827.0, 0.122),
+            Rate(176827.0, 999999999.0, 0.1405),
         ),
         surtaxRates = listOf(
             Rate(0.0, 999999999.0, 0.0),
@@ -224,12 +227,12 @@ val TaxBrackets: Map<Jurisdiction, TaxBracket> = mapOf(
     Jurisdiction.NU to TaxBracket(
         abatement = 0.0,
         taxCreditRate = 0.04,
-        basicPersonalAmount = BasicPersonalAmount(19659.0),
+        basicPersonalAmount = BasicPersonalAmount(20170.0),
         rates = listOf(
-            Rate(0.0, 55801.0, 0.04),
-            Rate(55801.0, 111602.0, 0.07),
-            Rate(111602.0, 181439.0, 0.09),
-            Rate(181439.0, 999999999.0, 0.115),
+            Rate(0.0, 57252.0, 0.04),
+            Rate(57252.0, 114503.0, 0.07),
+            Rate(114503.0, 186156.0, 0.09),
+            Rate(186156.0, 999999999.0, 0.115),
         ),
         surtaxRates = listOf(
             Rate(0.0, 999999999.0, 0.0),
@@ -238,12 +241,12 @@ val TaxBrackets: Map<Jurisdiction, TaxBracket> = mapOf(
     Jurisdiction.YT to TaxBracket(
         abatement = 0.0,
         taxCreditRate = 0.14,
-        basicPersonalAmount = BasicPersonalAmount(16452.0),
+        basicPersonalAmount = BasicPersonalAmount(16879.0),
         rates = listOf(
-            Rate(0.0, 58523.0, 0.064),
-            Rate(58523.0, 117045.0, 0.09),
-            Rate(117045.0, 181440.0, 0.109),
-            Rate(181440.0, 500000.0, 0.128),
+            Rate(0.0, 60044.0, 0.064),
+            Rate(60044.0, 120088.0, 0.09),
+            Rate(120088.0, 186157.0, 0.109),
+            Rate(186157.0, 500000.0, 0.128),
             Rate(500000.0, 999999999.0, 0.15),
         ),
         surtaxRates = listOf(

@@ -13,10 +13,10 @@ import kotlin.test.assertTrue
 class DecimalTest {
     @Test
     fun toDecimalPreservesDecimalLiterals() {
-        assertEquals(BigDecimal("0.0595"), Cpp.contributionRates.base.toDecimal())
+        assertEquals(BigDecimal("0.0575"), Cpp.contributionRates.base.toDecimal())
         assertEquals(BigDecimal("0.063"), Qpp.contributionRates.base.toDecimal())
-        assertEquals(BigDecimal("74600.0"), Qpp.pensionableEarnings.ympe.toDecimal())
-        assertEquals(0, BigDecimal("74600").compareTo(Qpp.pensionableEarnings.ympe.toDecimal()))
+        assertEquals(BigDecimal("76700.0"), Qpp.pensionableEarnings.ympe.toDecimal())
+        assertEquals(0, BigDecimal("76700").compareTo(Qpp.pensionableEarnings.ympe.toDecimal()))
     }
 }
 

@@ -1,9 +1,10 @@
 /*
 Sources
     https://www.retraitequebec.gouv.qc.ca/en/landing/indexation/Pages/montants-donnees-base.aspx
+    https://www.retraitequebec.gouv.qc.ca/en/citizens/retirement-planning/planning-your-retirement/thinking-it-our-experts/inflation-indexation
 
 Revised
-    2025-12-22
+    2026-12-18
 */
 
 package com.equisoft.taxca.pension
@@ -12,14 +13,15 @@ val Qpp: PublicPensionPlan = PublicPensionPlan(
     pensionableEarnings = PensionableEarnings(
         basicExemption = 3500.0,
         // Year's maximum pensionable earnings (YMPE)
-        ympe = 74600.0,
+        ympe = 76700.0,
         // Average YMPE of the last 5 year (including current year)
-        ympeAvg5 = 69180.0,
+        ympeAvg5 = 71540.0,
         // Year's additional maximum pensionable earnings (YAMPE)
-        yampe = 85000.0,
+        yampe = 87400.0,
         // Year's additional maximum pensionable earnings (YAMPE) of the last 5 year (including current year)
         // YMPE growth factor of a specific year is used to project YAMPE of that specific year + rounded,
         // to stay conservative in our projections.
+        // 2026 five-year average retained; the projected 2023 component is not documented.
         yampeAvg5 = 75985.0,
     ),
     contributionRates = ContributionRates(
@@ -30,15 +32,15 @@ val Qpp: PublicPensionPlan = PublicPensionPlan(
     defaultReferenceAge = 65,
     flatBenefit = FlatBenefit(
         // Survivors' benefits
-        orphan = 3693.72,
+        orphan = 3793.44,
         // Disability benefits
-        disability = 20852.04,
+        disability = 21685.32,
         // Surviving spouse's pension
-        under45 = 8634.00,
-        under45WithChild = 13559.40,
-        under45Disabled = 14082.96,
-        from45To64 = 14082.96,
-        over64WithoutPension = 10577.76,
+        under45 = 9111.96,
+        under45WithChild = 14170.32,
+        under45Disabled = 14708.04,
+        from45To64 = 14708.04,
+        over64WithoutPension = 11181.60,
     ),
     indexationRateReferences = listOf(
         2007 to 0.021,
@@ -58,7 +60,10 @@ val Qpp: PublicPensionPlan = PublicPensionPlan(
         2021 to 0.010,
         2022 to 0.027,
         2023 to 0.065,
-        // Decommissionned functionnality
+        2024 to 0.044,
+        2025 to 0.026,
+        2026 to 0.020,
+        2027 to 0.027,
     ),
     maxIncome = mapOf(
         1966 to 5000.0,
@@ -122,12 +127,13 @@ val Qpp: PublicPensionPlan = PublicPensionPlan(
         2024 to 68500.0,
         2025 to 71300.0,
         2026 to 74600.0,
+        2027 to 76700.0,
     ),
     maxPension = MaxPension(
         // Max amount at age 65
-        retirement = 18091.80,
+        retirement = 18941.04,
         // Value must be the same as Max Retirement for the QPP
-        combinedRetirementSurvivor = 18091.80,
+        combinedRetirementSurvivor = 18941.04,
         deathBenefit = 2500.0,
     ),
     maxRequestAge = 72,

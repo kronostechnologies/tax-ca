@@ -58,6 +58,22 @@ class GetMaxWithdrawalPctTest {
     )
 
     @Test
+    fun shouldApplyPublished2027FederalFactorsAndAgeBounds() {
+        val cases = listOf(
+            19 to 0.047303,
+            20 to 0.047303,
+            65 to 0.062494,
+            88 to 0.509612,
+            89 to 1.0,
+            90 to 1.0,
+        )
+
+        for ((age, expectedFactor) in cases) {
+            assertEquals(expectedFactor, getMaxWithdrawalPct(Jurisdiction.CA, age), "Age: $age")
+        }
+    }
+
+    @Test
     fun shouldReturnPercentageAtMinYearsOldWhenAgeIsLowerThanMin() {
         for (group in groups) {
             val age = group.min - 2

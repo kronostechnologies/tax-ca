@@ -5,6 +5,12 @@ import kotlin.test.assertEquals
 
 class CanadaLearningBondTest {
     @Test
+    fun shouldApplyPublishedJuly2026ToJune2027IncomeThreshold() {
+        assertEquals(100.0, CanadaLearningBond.getTotalForAYear(58523.0, 10, false))
+        assertEquals(0.0, CanadaLearningBond.getTotalForAYear(58524.0, 10, false))
+    }
+
+    @Test
     fun shouldReturnZeroForAllIncomeLevelButLow() {
         val income = IncomeLevel.lowIncomeThreshold + 1
         val beneficiaryAge = CanadaLearningBond.maxBeneficiaryAge

@@ -4,7 +4,7 @@ Sources
     https://www.taxtips.ca/tfsa/tfsa-contribution-rules-and-limits.htm
 
 Revised
-    2025-12-22
+    2026-12-18
  */
 
 package com.equisoft.taxca.investments
@@ -12,8 +12,7 @@ package com.equisoft.taxca.investments
 data class TaxFreeSavingsAccount(
     val maxContribution: Double,
     /**
-     * Latest unrounded contribution change that changed rounded factor bracket
-     * (6751 -> 7000, but 2025 will be ~6893 -> 7000)
+     * Legacy projection anchor; neither it nor its year has been independently verified.
      */
     val unroundedMaxContribution: Double,
     val roundingFactor: Double,
@@ -21,7 +20,7 @@ data class TaxFreeSavingsAccount(
 )
 
 val Tfsa: TaxFreeSavingsAccount = TaxFreeSavingsAccount(
-    maxContribution = 7000.0,
+    maxContribution = 7500.0,
     unroundedMaxContribution = 6893.0,
     roundingFactor = 500.0,
     updateYear = 2024,
