@@ -9,6 +9,63 @@ import kotlin.test.assertEquals
 // Ported from src/taxes/tests/income-tax.spec.ts ("getTaxAMount" suite).
 class IncomeTaxTest {
     @Test
+    fun refundableCreditsCanMakeJurisdictionTaxNegative() {
+        val provincial = getProvincialTaxAmount(
+            Jurisdiction.ON,
+            10000.0,
+            nonRefundableTaxCredits = 0.0,
+            refundableTaxCredits = 100000.0,
+        )
+        val federal = getFederalTaxAmount(
+            Jurisdiction.ON,
+            10000.0,
+            nonRefundableTaxCredits = 0.0,
+            refundableTaxCredits = 100000.0,
+        )
+
+        assertEquals(true, provincial < 0.0)
+        assertEquals(true, federal < 0.0)
+    }
+
+    @Test
+    fun totalTaxKeepsJurisdictionsIsolated() {
+        val income = 100000.0
+
+        val provincialNegative = getTotalTaxAmount(
+            Jurisdiction.ON,
+            income,
+            0.0,
+            0.0,
+            provincialNonRefundableTaxCredits = 0.0,
+            federalNonRefundableTaxCredits = 0.0,
+            provincialRefundableTaxCredits = 100000.0,
+            federalRefundableTaxCredits = 0.0,
+        )
+        val federalNegative = getTotalTaxAmount(
+            Jurisdiction.ON,
+            income,
+            0.0,
+            0.0,
+            provincialNonRefundableTaxCredits = 0.0,
+            federalNonRefundableTaxCredits = 0.0,
+            provincialRefundableTaxCredits = 0.0,
+            federalRefundableTaxCredits = 100000.0,
+        )
+
+        assertEquals(getFederalTaxAmount(Jurisdiction.ON, income), provincialNegative)
+        assertEquals(getProvincialTaxAmount(Jurisdiction.ON, income), federalNegative)
+    }
+
+    @Test
+    fun refundableCreditDefaultsToZero() {
+        val provincial = getProvincialTaxAmount(Jurisdiction.ON, 100000.0)
+        val federal = getFederalTaxAmount(Jurisdiction.ON, 100000.0)
+
+        assertEquals(provincial, getProvincialTaxAmount(Jurisdiction.ON, 100000.0, 0.0, 0.0, 0.0, 0.0))
+        assertEquals(federal, getFederalTaxAmount(Jurisdiction.ON, 100000.0, 0.0, 0.0, 0.0, 0.0))
+    }
+
+    @Test
     fun effectiveRateAppliesEachCreditUsingQuebecAbatement() {
         val income = 100000.0
         val baseline = 0.25647395375
@@ -77,7 +134,7 @@ class IncomeTaxTest {
         val baseCredit = getProvincialBaseCredit(province, inflationRate, yearsToInflate)
         val tax = max(baseTaxAmount - baseCredit, 0.0)
         val surTax = getProvincialSurtaxAmount(province, tax, inflationRate, yearsToInflate)
-        val expectedTax = max(tax + surTax - taxCredit, 0.0)
+        val expectedTax = tax + surTax - taxCredit
 
         val provincialTaxAmount = getProvincialTaxAmount(
             province,
@@ -106,7 +163,7 @@ class IncomeTaxTest {
         val baseCredit = getProvincialBaseCredit(province, inflationRate, yearsToInflate)
         val tax = max(baseTaxAmount - baseCredit, 0.0)
         val surTax = getProvincialSurtaxAmount(province, tax, inflationRate, yearsToInflate)
-        val expectedTax = max(tax + surTax - taxCredit, 0.0)
+        val expectedTax = tax + surTax - taxCredit
 
         val provincialTaxAmount = getProvincialTaxAmount(
             province,

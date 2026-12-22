@@ -194,13 +194,15 @@ fun getFederalTaxAmount(
     grossIncome: Double,
     inflationRate: Double = 0.0,
     yearsToInflate: Double = 0.0,
-    taxCredit: Double = 0.0,
+    nonRefundableTaxCredits: Double = 0.0,
+    refundableTaxCredits: Double = 0.0,
 ): Double = commonGetFederalTaxAmount(
     Jurisdiction.fromCode(provincialCode),
     grossIncome,
     inflationRate,
     yearsToInflate,
-    taxCredit,
+    nonRefundableTaxCredits,
+    refundableTaxCredits,
 )
 
 @JsExport
@@ -233,13 +235,15 @@ fun getProvincialTaxAmount(
     grossIncome: Double,
     inflationRate: Double = 0.0,
     yearsToInflate: Double = 0.0,
-    taxCredit: Double = 0.0,
+    nonRefundableTaxCredits: Double = 0.0,
+    refundableTaxCredits: Double = 0.0,
 ): Double = commonGetProvincialTaxAmount(
     Jurisdiction.fromCode(province),
     grossIncome,
     inflationRate,
     yearsToInflate,
-    taxCredit,
+    nonRefundableTaxCredits,
+    refundableTaxCredits,
 )
 
 @JsExport
@@ -313,15 +317,19 @@ fun getTotalTaxAmount(
     grossIncome: Double,
     inflationRate: Double = 0.0,
     yearsToInflate: Double = 0.0,
-    provincialTaxCredits: Double = 0.0,
-    federalTaxCredits: Double = 0.0,
+    provincialNonRefundableTaxCredits: Double = 0.0,
+    federalNonRefundableTaxCredits: Double = 0.0,
+    provincialRefundableTaxCredits: Double = 0.0,
+    federalRefundableTaxCredits: Double = 0.0,
 ): Double = commonGetTotalTaxAmount(
     Jurisdiction.fromCode(provincialCode),
     grossIncome,
     inflationRate,
     yearsToInflate,
-    provincialTaxCredits,
-    federalTaxCredits,
+    provincialNonRefundableTaxCredits,
+    federalNonRefundableTaxCredits,
+    provincialRefundableTaxCredits,
+    federalRefundableTaxCredits,
 )
 
 @JsExport
@@ -330,15 +338,19 @@ fun getEffectiveRate(
     income: Double,
     inflationRate: Double = 0.0,
     yearsToInflate: Double = 0.0,
-    provincialTaxCredits: Double = 0.0,
-    federalTaxCredits: Double = 0.0,
+    provincialNonRefundableTaxCredits: Double = 0.0,
+    federalNonRefundableTaxCredits: Double = 0.0,
+    provincialRefundableTaxCredits: Double = 0.0,
+    federalRefundableTaxCredits: Double = 0.0,
 ): Double = commonGetEffectiveRate(
     Jurisdiction.fromCode(province),
     income,
     inflationRate,
     yearsToInflate,
-    provincialTaxCredits,
-    federalTaxCredits,
+    provincialNonRefundableTaxCredits,
+    federalNonRefundableTaxCredits,
+    provincialRefundableTaxCredits,
+    federalRefundableTaxCredits,
 )
 
 // ----- employment-insurance -----
