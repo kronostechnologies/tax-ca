@@ -364,7 +364,7 @@ fun getProvincialTaxAmount(
     val baseCredit = getProvincialBaseCredit(province, inflationRate, yearsToInflate)
     val tax = max(baseTaxAmount - baseCredit, 0.0)
     val surTax = getProvincialSurtaxAmount(province, tax, inflationRate, yearsToInflate)
-    return tax + surTax - nonRefundableTaxCredits - refundableTaxCredits
+    return max(tax + surTax - nonRefundableTaxCredits, 0.0) - refundableTaxCredits
 }
 
 fun getFederalMarginalRate(
@@ -434,23 +434,10 @@ fun getTotalTaxAmount(
     grossIncome: Double,
     inflationRate: Double = 0.0,
     yearsToInflate: Double = 0.0,
-    provincialTaxCredits: Double = 0.0,
-    federalTaxCredits: Double = 0.0,
-): Double {
-    val provTax = getProvincialTaxAmount(provincialCode, grossIncome, inflationRate, yearsToInflate, provincialTaxCredits)
-    val fedTax = getFederalTaxAmount(provincialCode, grossIncome, inflationRate, yearsToInflate, federalTaxCredits)
-    return max(provTax, 0.0) + max(fedTax, 0.0)
-}
-
-fun getTotalTaxAmount(
-    provincialCode: Jurisdiction,
-    grossIncome: Double,
-    inflationRate: Double,
-    yearsToInflate: Double,
-    provincialNonRefundableTaxCredits: Double,
-    federalNonRefundableTaxCredits: Double,
-    provincialRefundableTaxCredits: Double,
-    federalRefundableTaxCredits: Double,
+    provincialNonRefundableTaxCredits: Double = 0.0,
+    federalNonRefundableTaxCredits: Double = 0.0,
+    provincialRefundableTaxCredits: Double = 0.0,
+    federalRefundableTaxCredits: Double = 0.0,
 ): Double {
     val provTax = getProvincialTaxAmount(
         provincialCode,
@@ -476,24 +463,10 @@ fun getEffectiveRate(
     income: Double,
     inflationRate: Double = 0.0,
     yearsToInflate: Double = 0.0,
-    provincialTaxCredits: Double = 0.0,
-    federalTaxCredits: Double = 0.0,
-): Double {
-    if (income <= 0) {
-        return 0.0
-    }
-    return getTotalTaxAmount(province, income, inflationRate, yearsToInflate, provincialTaxCredits, federalTaxCredits) / income
-}
-
-fun getEffectiveRate(
-    province: Jurisdiction,
-    income: Double,
-    inflationRate: Double,
-    yearsToInflate: Double,
-    provincialNonRefundableTaxCredits: Double,
-    federalNonRefundableTaxCredits: Double,
-    provincialRefundableTaxCredits: Double,
-    federalRefundableTaxCredits: Double,
+    provincialNonRefundableTaxCredits: Double = 0.0,
+    federalNonRefundableTaxCredits: Double = 0.0,
+    provincialRefundableTaxCredits: Double = 0.0,
+    federalRefundableTaxCredits: Double = 0.0,
 ): Double {
     if (income <= 0) {
         return 0.0
