@@ -19,7 +19,9 @@ cannot see. These are now hard rules:
    the established property order when changing facade objects.
 3. **Methods re-read the object's current property values on every call** (rebuild the
    common data class from the JS object, e.g. `Oas.copy(monthlyPaymentMax = o.MONTHLY_PAYMENT_MAX ...)`)
-   so consumer mutations affect computations, like legacy `this.X` reads did.
+   so consumer mutations affect computations, like legacy `this.X` reads did. **Income-tax
+   amount, total, and effective-rate calculations are the exception:** they delegate to
+   `commonMain` tax data and do not observe mutations to exported JS tax data.
 4. **Methods dispatch through the object where legacy used `this.method()`**
    (see `OasFacade.kt`): consumer suites `jest.spyOn` individual methods and expect
    internal calls to hit the mock. Where legacy used closure-captured helpers instead
@@ -27,8 +29,10 @@ cannot see. These are now hard rules:
 5. **Structured inputs use `external interface`** (no name mangling on plain JS
    objects); **structured outputs are fresh plain objects per call** (legacy
    `structuredClone` semantics — mutating a returned rate must not corrupt the source).
-   Functions that legacy read from module state at call time (e.g. income-tax reading
-   `TAX_BRACKETS`) must read the exported object's *current* state, not a snapshot.
+   Except for the delegated income-tax amount, total, and effective-rate calculations,
+   functions that legacy read from module state at call time (e.g. tax data readers)
+   must read the exported object's *current* state, not a snapshot. This exception does
+   not weaken runtime mutation behavior for other JS APIs.
 6. **JS `Date` converts at the boundary** via `toLocalDateUtc()` (UTC fields, like the
    legacy code); `now()` keeps the legacy `NODE_ENV === 'test'` frozen-clock hook;
    `resetTime` keeps its legacy *local-time* semantics. `OAS.validateRequestDate`

@@ -12,17 +12,22 @@ class IncomeTaxFacadeTest {
     }
 
     @Test
-    fun effectiveRateWithCreditsReadsCurrentTaxBrackets() {
+    fun incomeTaxCalculationsIgnoreMutatedTaxBrackets() {
         val originalAbatement = TAX_BRACKETS.QC.ABATEMENT as Double
+        val originalQcRate = TAX_BRACKETS.QC.RATES[0].RATE as Double
         try {
             TAX_BRACKETS.QC.ABATEMENT = 0.0
+            TAX_BRACKETS.QC.RATES[0].RATE = 0.99
             assertEquals(
-                (14392.725 - 1000.0 + 13629.47 - 2000.0) / 100000.0,
+                0.22812395375,
                 getEffectiveRate("QC", 100000.0, 0.0, 0.0, 2000.0, 1000.0),
                 1e-12,
             )
+            assertEquals(22812.395375, getTotalTaxAmount("QC", 100000.0, 0.0, 0.0, 2000.0, 1000.0), 1e-8)
         } finally {
             TAX_BRACKETS.QC.ABATEMENT = originalAbatement
+            TAX_BRACKETS.QC.RATES[0].RATE = originalQcRate
         }
     }
+
 }

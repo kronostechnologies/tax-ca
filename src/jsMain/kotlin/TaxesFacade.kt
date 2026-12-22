@@ -1,9 +1,8 @@
 // JS compatibility facade for src/taxes (see api-baseline.md).
 //
 // Exported data consts are plain JS objects (own, writable properties) so consumers can
-// spread and mutate them like the legacy package. The income-tax functions re-read the
-// exported TAX_BRACKETS object on every call — mirroring legacy income-tax.ts, where a
-// consumer mutation of TAX_BRACKETS.QC.RATES is reflected in subsequent computations.
+// spread and mutate them like the legacy package. The income-tax amount, total, and
+// effective-rate functions delegate to commonMain instead of reading TAX_BRACKETS at runtime.
 
 @file:OptIn(ExperimentalJsExport::class)
 @file:Suppress("ClassName", "PropertyName", "NON_EXPORTABLE_TYPE", "TooManyFunctions")
@@ -19,8 +18,12 @@ import com.equisoft.taxca.taxes.Qpip
 import com.equisoft.taxca.taxes.Rate as CommonRate
 import com.equisoft.taxca.taxes.TaxBracket as CommonTaxBracket
 import com.equisoft.taxca.taxes.TaxBrackets as CommonTaxBrackets
+import com.equisoft.taxca.taxes.getEffectiveRate as commonGetEffectiveRate
+import com.equisoft.taxca.taxes.getFederalTaxAmount as commonGetFederalTaxAmount
 import com.equisoft.taxca.taxes.getRate as commonGetRate
 import com.equisoft.taxca.taxes.getTaxAmount as commonGetTaxAmount
+import com.equisoft.taxca.taxes.getProvincialTaxAmount as commonGetProvincialTaxAmount
+import com.equisoft.taxca.taxes.getTotalTaxAmount as commonGetTotalTaxAmount
 import com.equisoft.taxca.utils.maxBy as commonMaxBy
 import com.equisoft.taxca.utils.roundToPrecision as commonRoundToPrecision
 import kotlin.math.max
@@ -192,13 +195,13 @@ fun getFederalTaxAmount(
     inflationRate: Double = 0.0,
     yearsToInflate: Double = 0.0,
     taxCredit: Double = 0.0,
-): Double {
-    val federalBaseTaxAmount = getFederalBaseTaxAmount(grossIncome, inflationRate, yearsToInflate)
-    val baseCredit = getFederalBaseCredit(grossIncome, inflationRate, yearsToInflate)
-    val federalTax = max(federalBaseTaxAmount - baseCredit - taxCredit, 0.0)
-    val abatement = getProvincialAbatement(provincialCode, federalTax)
-    return max(federalTax - abatement, 0.0)
-}
+): Double = commonGetFederalTaxAmount(
+    Jurisdiction.fromCode(provincialCode),
+    grossIncome,
+    inflationRate,
+    yearsToInflate,
+    taxCredit,
+)
 
 @JsExport
 fun getProvincialSurtaxAmount(
@@ -231,13 +234,13 @@ fun getProvincialTaxAmount(
     inflationRate: Double = 0.0,
     yearsToInflate: Double = 0.0,
     taxCredit: Double = 0.0,
-): Double {
-    val baseTaxAmount = getProvincialBaseTaxAmount(province, grossIncome, inflationRate, yearsToInflate)
-    val baseCredit = getProvincialBaseCredit(province, inflationRate, yearsToInflate)
-    val tax = max(baseTaxAmount - baseCredit, 0.0)
-    val surTax = getProvincialSurtaxAmount(province, tax, inflationRate, yearsToInflate)
-    return max(tax + surTax - taxCredit, 0.0)
-}
+): Double = commonGetProvincialTaxAmount(
+    Jurisdiction.fromCode(province),
+    grossIncome,
+    inflationRate,
+    yearsToInflate,
+    taxCredit,
+)
 
 @JsExport
 fun getFederalMarginalRate(
@@ -312,11 +315,14 @@ fun getTotalTaxAmount(
     yearsToInflate: Double = 0.0,
     provincialTaxCredits: Double = 0.0,
     federalTaxCredits: Double = 0.0,
-): Double {
-    val provTax = getProvincialTaxAmount(provincialCode, grossIncome, inflationRate, yearsToInflate, provincialTaxCredits)
-    val fedTax = getFederalTaxAmount(provincialCode, grossIncome, inflationRate, yearsToInflate, federalTaxCredits)
-    return max(provTax, 0.0) + max(fedTax, 0.0)
-}
+): Double = commonGetTotalTaxAmount(
+    Jurisdiction.fromCode(provincialCode),
+    grossIncome,
+    inflationRate,
+    yearsToInflate,
+    provincialTaxCredits,
+    federalTaxCredits,
+)
 
 @JsExport
 fun getEffectiveRate(
@@ -326,12 +332,14 @@ fun getEffectiveRate(
     yearsToInflate: Double = 0.0,
     provincialTaxCredits: Double = 0.0,
     federalTaxCredits: Double = 0.0,
-): Double {
-    if (income <= 0) {
-        return 0.0
-    }
-    return getTotalTaxAmount(province, income, inflationRate, yearsToInflate, provincialTaxCredits, federalTaxCredits) / income
-}
+): Double = commonGetEffectiveRate(
+    Jurisdiction.fromCode(province),
+    income,
+    inflationRate,
+    yearsToInflate,
+    provincialTaxCredits,
+    federalTaxCredits,
+)
 
 // ----- employment-insurance -----
 
