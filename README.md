@@ -32,12 +32,16 @@ console.log('QC first bracket rate:', TAX_BRACKETS.QC.RATES[0].RATE);
 
 const province: ProvinceCode = 'QC';
 const rate = getEffectiveRate(province, 100_000, 0.02, 10);
-const rateWithCredits = getEffectiveRate(province, 100_000, 0.02, 10, 2_000, 1_000);
+const rateWithCredits = getEffectiveRate(province, 100_000, 0.02, 10, 2_000, 1_000, 500, 300);
 ```
 
-The final optional arguments are provincial and federal tax credits, in dollars; each
-defaults to zero. Credits reduce the corresponding tax amount, which is capped at zero
-per jurisdiction; excess credits are not refundable through this calculation.
+The optional credit arguments are provincial and federal non-refundable credits,
+followed by provincial and federal refundable credits, in dollars; each defaults to
+zero. `getProvincialTaxAmount` and `getFederalTaxAmount` may return negative amounts
+when refundable credits exceed the tax remaining after non-refundable credits.
+`getTotalTaxAmount` and `getEffectiveRate` floor each jurisdiction's amount at zero
+before combining them, so refundable reimbursements do not reduce the other
+jurisdiction's tax or make the total tax negative. The total may be zero.
 
 The npm package continues the historical TypeScript library's export names, object
 shapes, and function signatures. Its TypeScript declarations are checked against the

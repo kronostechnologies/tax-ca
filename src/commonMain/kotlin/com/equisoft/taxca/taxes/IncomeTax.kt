@@ -320,13 +320,14 @@ fun getFederalTaxAmount(
     grossIncome: Double,
     inflationRate: Double = 0.0,
     yearsToInflate: Double = 0.0,
-    taxCredit: Double = 0.0,
+    nonRefundableTaxCredits: Double = 0.0,
+    refundableTaxCredits: Double = 0.0,
 ): Double {
     val federalBaseTaxAmount = getFederalBaseTaxAmount(grossIncome, inflationRate, yearsToInflate)
     val baseCredit = getFederalBaseCredit(grossIncome, inflationRate, yearsToInflate)
-    val federalTax = max(federalBaseTaxAmount - baseCredit - taxCredit, 0.0)
+    val federalTax = max(federalBaseTaxAmount - baseCredit - nonRefundableTaxCredits, 0.0)
     val abatement = getProvincialAbatement(provincialCode, federalTax)
-    return max(federalTax - abatement, 0.0)
+    return max(federalTax - abatement, 0.0) - refundableTaxCredits
 }
 
 fun getProvincialSurtaxAmount(
@@ -356,13 +357,14 @@ fun getProvincialTaxAmount(
     grossIncome: Double,
     inflationRate: Double = 0.0,
     yearsToInflate: Double = 0.0,
-    taxCredit: Double = 0.0,
+    nonRefundableTaxCredits: Double = 0.0,
+    refundableTaxCredits: Double = 0.0,
 ): Double {
     val baseTaxAmount = getProvincialBaseTaxAmount(province, grossIncome, inflationRate, yearsToInflate)
     val baseCredit = getProvincialBaseCredit(province, inflationRate, yearsToInflate)
     val tax = max(baseTaxAmount - baseCredit, 0.0)
     val surTax = getProvincialSurtaxAmount(province, tax, inflationRate, yearsToInflate)
-    return max(tax + surTax - taxCredit, 0.0)
+    return max(tax + surTax - nonRefundableTaxCredits, 0.0) - refundableTaxCredits
 }
 
 fun getFederalMarginalRate(
@@ -432,11 +434,27 @@ fun getTotalTaxAmount(
     grossIncome: Double,
     inflationRate: Double = 0.0,
     yearsToInflate: Double = 0.0,
-    provincialTaxCredits: Double = 0.0,
-    federalTaxCredits: Double = 0.0,
+    provincialNonRefundableTaxCredits: Double = 0.0,
+    federalNonRefundableTaxCredits: Double = 0.0,
+    provincialRefundableTaxCredits: Double = 0.0,
+    federalRefundableTaxCredits: Double = 0.0,
 ): Double {
-    val provTax = getProvincialTaxAmount(provincialCode, grossIncome, inflationRate, yearsToInflate, provincialTaxCredits)
-    val fedTax = getFederalTaxAmount(provincialCode, grossIncome, inflationRate, yearsToInflate, federalTaxCredits)
+    val provTax = getProvincialTaxAmount(
+        provincialCode,
+        grossIncome,
+        inflationRate,
+        yearsToInflate,
+        provincialNonRefundableTaxCredits,
+        provincialRefundableTaxCredits,
+    )
+    val fedTax = getFederalTaxAmount(
+        provincialCode,
+        grossIncome,
+        inflationRate,
+        yearsToInflate,
+        federalNonRefundableTaxCredits,
+        federalRefundableTaxCredits,
+    )
     return max(provTax, 0.0) + max(fedTax, 0.0)
 }
 
@@ -445,11 +463,22 @@ fun getEffectiveRate(
     income: Double,
     inflationRate: Double = 0.0,
     yearsToInflate: Double = 0.0,
-    provincialTaxCredits: Double = 0.0,
-    federalTaxCredits: Double = 0.0,
+    provincialNonRefundableTaxCredits: Double = 0.0,
+    federalNonRefundableTaxCredits: Double = 0.0,
+    provincialRefundableTaxCredits: Double = 0.0,
+    federalRefundableTaxCredits: Double = 0.0,
 ): Double {
     if (income <= 0) {
         return 0.0
     }
-    return getTotalTaxAmount(province, income, inflationRate, yearsToInflate, provincialTaxCredits, federalTaxCredits) / income
+    return getTotalTaxAmount(
+        province,
+        income,
+        inflationRate,
+        yearsToInflate,
+        provincialNonRefundableTaxCredits,
+        federalNonRefundableTaxCredits,
+        provincialRefundableTaxCredits,
+        federalRefundableTaxCredits,
+    ) / income
 }
