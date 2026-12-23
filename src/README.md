@@ -38,8 +38,8 @@ residency-adjusted interval.
 ## Age amount tax credit
 
 `AgeAmountTaxCredits` (npm: `AGE_AMOUNT_TAX_CREDITS`) provides the 2026 parameters.
-The maximum credit is the eligible amount multiplied by the credit rate, rounded
-to the nearest dollar to match the published table.
+The maximum credit is not exported. Consumers can multiply the eligible amount
+by the credit rate and round to the nearest dollar to match the published table.
 
 ## Yearly data revision workflow
 

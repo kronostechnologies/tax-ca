@@ -439,7 +439,6 @@ private fun ageAmountTaxCreditParametersToJs(credit: CommonAgeAmountTaxCreditPar
     obj.REDUCTION_THRESHOLD = credit.reductionThreshold
     obj.REDUCTION_RATE = credit.reductionRate
     obj.TAX_CREDIT_RATE = credit.taxCreditRate
-    obj.MAXIMUM_CREDIT = credit.maximumCredit
     return obj
 }
 
