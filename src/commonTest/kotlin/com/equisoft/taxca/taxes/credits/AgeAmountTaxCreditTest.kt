@@ -40,4 +40,28 @@ class AgeAmountTaxCreditTest {
             AgeAmountTaxCredits.provincial,
         )
     }
+
+    @Test
+    fun maximumCreditsShouldMatchThe2026Table() {
+        assertEquals(1289.0, AgeAmountTaxCredits.federal.maximumCredit)
+        assertEquals(1076.0, AgeAmountTaxCredits.federalWithQuebecAbatement.maximumCredit)
+        assertEquals(
+            mapOf(
+                Jurisdiction.AB to 508.0,
+                Jurisdiction.BC to 332.0,
+                Jurisdiction.MB to 403.0,
+                Jurisdiction.NB to 579.0,
+                Jurisdiction.NL to 621.0,
+                Jurisdiction.NS to 512.0,
+                Jurisdiction.PE to 618.0,
+                Jurisdiction.ON to 320.0,
+                Jurisdiction.QC to 558.0,
+                Jurisdiction.SK to 620.0,
+                Jurisdiction.NT to 525.0,
+                Jurisdiction.NU to 502.0,
+                Jurisdiction.YT to 589.0,
+            ),
+            AgeAmountTaxCredits.provincial.mapValues { (_, parameters) -> parameters.maximumCredit },
+        )
+    }
 }

@@ -369,6 +369,7 @@ export interface AgeAmountTaxCreditParameters {
     REDUCTION_THRESHOLD: number;
     REDUCTION_RATE: number;
     TAX_CREDIT_RATE: number;
+    MAXIMUM_CREDIT: number;
 }
 
 export interface AgeAmountTaxCredits {

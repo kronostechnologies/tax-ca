@@ -8,13 +8,17 @@ Revised
 package com.equisoft.taxca.taxes.credits
 
 import com.equisoft.taxca.misc.Jurisdiction
+import com.equisoft.taxca.utils.roundToPrecision
 
 data class AgeAmountTaxCreditParameters(
     val eligibleAmount: Double,
     val reductionThreshold: Double,
     val reductionRate: Double,
     val taxCreditRate: Double,
-)
+) {
+    val maximumCredit: Double
+        get() = roundToPrecision(eligibleAmount * taxCreditRate)
+}
 
 data class AgeAmountTaxCreditConfiguration(
     val eligibilityAge: Int,
