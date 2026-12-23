@@ -136,6 +136,31 @@ tasks.named("jsNodeProductionLibraryDistribution") {
     }
 }
 
+val verifyJsExportInventory by tasks.registering {
+    dependsOn("jsNodeProductionLibraryDistribution")
+    val dtsFile = layout.buildDirectory.file("dist/js/productionLibrary/tax-ca.d.ts")
+    val inventoryFile = layout.projectDirectory.file("docs/kmp-migration/js-export-inventory.txt")
+    inputs.file(inventoryFile)
+    inputs.file(dtsFile)
+    doLast {
+        val declarations = dtsFile.get().asFile.readText()
+        val missing = inventoryFile.asFile.readLines()
+            .map(String::trim)
+            .filter { it.isNotEmpty() && !it.startsWith("#") }
+            .filter { name ->
+                !Regex("""\b(?:export declare const|export declare function|export declare enum)\s+$name\b""")
+                    .containsMatchIn(declarations)
+            }
+        require(missing.isEmpty()) {
+            "The new JS contract removed legacy exports: ${missing.joinToString(", ")}"
+        }
+    }
+}
+
+tasks.named("build") {
+    dependsOn(verifyJsExportInventory)
+}
+
 // Assemble the npm payload into dist/: the shipped @equisoft/tax-ca package keeps its
 // root package.json identity (name, license, README) and the existing CI publish flow;
 // only dist/ contents switch from tsc output to the Kotlin/JS build.

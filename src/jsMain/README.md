@@ -5,6 +5,11 @@ TypeScript package. Files here use the **root package** (no `package` declaratio
 exports land flat at the module root, matching
 `import { CPP, getEffectiveRate } from '@equisoft/tax-ca'`.
 
+The Gradle build verifies the legacy top-level export inventory from
+`docs/kmp-migration/js-export-inventory.txt`. Direct-export migrations must preserve
+every listed name and its consumer-facing behavior, or add an explicit, reviewed
+entry to `docs/kmp-migration/next-version-migration-guide.md`.
+
 The facade's shape was driven by testing against the real consumers (kronos-fna,
 fna-engine) — their test suites revealed usage patterns that value-equality checks
 cannot see. These are now hard rules:

@@ -154,6 +154,7 @@ Focused READMEs live next to what they document:
 | [ts-compat/README.md](ts-compat/README.md) | Strict TypeScript check of the npm consumer import surface |
 | [dts/README.md](dts/README.md) | The TypeScript declaration overlay and patch mechanism |
 | [docs/kmp-migration/README.md](docs/kmp-migration/README.md) | Migration history, decisions (D1–D6), validation summary, open items |
+| [docs/kmp-migration/next-version-migration-guide.md](docs/kmp-migration/next-version-migration-guide.md) | Breaking-change inventory and before/after actions for the next npm and Maven migration |
 
 ## Release
 
