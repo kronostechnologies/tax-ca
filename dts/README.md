@@ -24,7 +24,6 @@ The npm package's `.d.ts` is assembled by `jsNodeProductionLibraryDistribution`
 ## Changing a shape / adding an export
 
 If a yearly revision changes a structure (new field, new bracket shape) or a new export
-is added: update the matching interface here, add/adjust the patch entry in
-`build.gradle.kts`, and let `ts-compat/smoke.ts` (strict-TS consumer-surface check)
-prove the result. The overlay is the **npm type contract** — treat edits like API
+is added: update the matching interface here and add/adjust the patch entry in
+`build.gradle.kts`. The overlay is the **npm type contract** — treat edits like API
 changes, not documentation.

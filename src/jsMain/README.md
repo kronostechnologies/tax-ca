@@ -44,5 +44,3 @@ cannot see. These are now hard rules:
 2. Type it: entry in `dtsConstTypes`/`dtsLinePatches` in `build.gradle.kts` + interface
    in `dts/overlay.d.ts` ([../../dts/README.md](../../dts/README.md)). An untyped `any`
    export fails the build on purpose.
-3. Add consumer-facing usage to `ts-compat/smoke.ts` and run the strict declaration
-   check ([../../ts-compat/README.md](../../ts-compat/README.md)).
