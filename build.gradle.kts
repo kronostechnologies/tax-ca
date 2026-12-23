@@ -80,6 +80,7 @@ val dtsConstTypes = mapOf(
     "NON_ELIGIBLE_DIVIDEND" to "DividendTaxCreditRate",
     "ELIGIBLE_DIVIDEND" to "DividendTaxCreditRate",
     "SENIOR_ASSISTANCE" to "SeniorAssistanceTaxCredit",
+    "AGE_AMOUNT_TAX_CREDITS" to "AgeAmountTaxCredits",
 )
 
 // Exact-line signature patches (legacy signatures; overlay declares the types).

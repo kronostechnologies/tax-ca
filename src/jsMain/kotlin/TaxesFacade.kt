@@ -9,6 +9,8 @@
 
 import com.equisoft.taxca.interop.basicPersonalAmountToJs
 import com.equisoft.taxca.misc.Jurisdiction
+import com.equisoft.taxca.taxes.credits.AgeAmountTaxCreditParameters as CommonAgeAmountTaxCreditParameters
+import com.equisoft.taxca.taxes.credits.AgeAmountTaxCredits
 import com.equisoft.taxca.taxes.credits.DividendTaxCreditRate as CommonDividendTaxCreditRate
 import com.equisoft.taxca.taxes.credits.EligibleDividend
 import com.equisoft.taxca.taxes.credits.NonEligibleDividend
@@ -428,3 +430,33 @@ private fun buildSeniorAssistance(): dynamic {
 
 @JsExport
 val SENIOR_ASSISTANCE: dynamic = buildSeniorAssistance()
+
+// ----- age-amount-tax-credit -----
+
+private fun ageAmountTaxCreditParametersToJs(credit: CommonAgeAmountTaxCreditParameters): dynamic {
+    val obj = js("{}")
+    obj.ELIGIBLE_AMOUNT = credit.eligibleAmount
+    obj.REDUCTION_THRESHOLD = credit.reductionThreshold
+    obj.REDUCTION_RATE = credit.reductionRate
+    obj.TAX_CREDIT_RATE = credit.taxCreditRate
+    obj.MAXIMUM_CREDIT = credit.maximumCredit
+    return obj
+}
+
+private fun buildAgeAmountTaxCredits(): dynamic {
+    val obj = js("{}")
+    obj.ELIGIBILITY_AGE = AgeAmountTaxCredits.eligibilityAge
+    obj.FEDERAL = ageAmountTaxCreditParametersToJs(AgeAmountTaxCredits.federal)
+    obj.FEDERAL_WITH_QUEBEC_ABATEMENT =
+        ageAmountTaxCreditParametersToJs(AgeAmountTaxCredits.federalWithQuebecAbatement)
+    val provincial = js("{}")
+    for (jurisdiction in Jurisdiction.provinces) {
+        provincial[jurisdiction.code] =
+            ageAmountTaxCreditParametersToJs(AgeAmountTaxCredits.provincial.getValue(jurisdiction))
+    }
+    obj.PROVINCIAL = provincial
+    return obj
+}
+
+@JsExport
+val AGE_AMOUNT_TAX_CREDITS: dynamic = buildAgeAmountTaxCredits()
