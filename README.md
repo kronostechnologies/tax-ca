@@ -44,8 +44,11 @@ before combining them, so refundable reimbursements do not reduce the other
 jurisdiction's tax or make the total tax negative. The total may be zero.
 
 The npm package continues the historical TypeScript library's export names, object
-shapes, and function signatures. Its TypeScript declarations are checked against the
-consumer import surface, while tax data and calculation behavior are tested in Kotlin.
+shapes, and function signatures. Exportable Kotlin scalar values and functions are
+exported directly; a small JS boundary preserves plain mutable objects, JS `Date`,
+object-method dispatch, and deep-import compatibility. TypeScript declarations and
+runtime exports are checked against the consumer import surface, while tax data and
+calculation behavior are tested in Kotlin.
 
 ## Installation & usage — Maven (Kotlin / JVM)
 

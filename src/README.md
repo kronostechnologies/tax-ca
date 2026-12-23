@@ -7,7 +7,7 @@ One Kotlin Multiplatform code base produces both published artifacts (npm
 |---|---|
 | `commonMain` | **The single source of truth** — all tax data and calculation logic, idiomatic Kotlin (camelCase data classes, `Double` numbers, `kotlinx-datetime` dates). Compiles to both targets. |
 | `commonTest` | The test suite (ported from the legacy jest specs, 1:1). Runs on **both** JVM and Node — platform math drift fails the build. |
-| `jsMain` | The npm compatibility facade: re-exposes everything with the legacy TypeScript package's exact names, shapes, and runtime semantics. See [jsMain/README.md](jsMain/README.md). |
+| `jsMain` | The npm boundary: directly exports exportable Kotlin values/functions and adapts non-exportable or legacy-sensitive JS shapes. See [jsMain/README.md](jsMain/README.md). |
 | `jvmMain` | The JVM boundary layer: `BigDecimal` views and `java.time` overloads for services like financial-api. See [jvmMain/README.md](jvmMain/README.md). |
 | `jvmTest` | JVM-only tests (BigDecimal views, java.time overloads, BigDecimal-exact variants). |
 

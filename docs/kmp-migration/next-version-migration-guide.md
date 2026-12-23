@@ -53,3 +53,20 @@ its before/after form before it is shipped.
    explicitly approved breaking change is released.
 4. JVM consumers should use `com.equisoft.taxca.jvm` for `BigDecimal` and
    `java.time` boundaries.
+
+## Unchanged public contract
+
+The following surfaces require no migration action:
+
+- Package-root npm imports.
+- Deep-import `@equisoft/tax-ca/dist/misc/code-types`.
+- All legacy top-level function and constant names in
+  `js-export-inventory.txt`.
+- Legacy methods on `CPP`, `QPP`, `OAS`, RESP grant objects, tuition fees,
+  and pension/investment objects in `js-object-method-inventory.txt`.
+- BigDecimal conversion through `toDecimal()` and `java.time` overloads in
+  `com.equisoft.taxca.jvm`.
+
+No intentional signature, property shape, import path, or JS/JVM behavior
+change is included in this migration. Any later breaking change must add an
+old/new entry here before it can ship.

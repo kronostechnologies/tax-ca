@@ -6,15 +6,6 @@
 @file:Suppress("ClassName", "PropertyName", "NON_EXPORTABLE_TYPE")
 
 import com.equisoft.taxca.pension.DefinedBenefit
-import com.equisoft.taxca.utils.clamp as commonClamp
-import com.equisoft.taxca.utils.roundToPrecision as commonRoundToPrecision
-
-@JsExport
-fun clamp(num: Double, min: Double, max: Double): Double = commonClamp(num, min, max)
-
-@JsExport
-fun roundToPrecision(value: Double, precision: Int = 0): Double = commonRoundToPrecision(value, precision)
-
 private fun buildDefinedBenefit(): dynamic {
     val obj = js("{}")
     obj.MAX_CONTRIBUTION = DefinedBenefit.maxContribution

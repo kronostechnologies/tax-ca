@@ -21,9 +21,6 @@ val PROVINCIAL_CODES: dynamic = run {
     obj
 }
 
-@JsExport
-val FEDERAL_CODE: String = Jurisdiction.CA.code
-
 // consumer-price-index
 
 private fun monthlyConsumerPriceIndexToJs(months: MonthlyConsumerPriceIndex): dynamic {

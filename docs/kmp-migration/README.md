@@ -12,6 +12,7 @@ Kotlin constants in financial-api and kept the npm package a verified drop-in.
 | [api-baseline.md](api-baseline.md) | Frozen declaration files of the last legacy TypeScript build — the npm API contract the facade reproduces. |
 | [next-version-migration-guide.md](next-version-migration-guide.md) | Consumer-facing before/after migration actions for the next release. |
 | [js-export-inventory.txt](js-export-inventory.txt) | Machine-readable legacy npm export names enforced by the Gradle build. |
+| [js-object-method-inventory.txt](js-object-method-inventory.txt) | Machine-readable legacy npm object methods enforced by the runtime compat check. |
 | [porting-conventions.md](porting-conventions.md) | The TS→Kotlin porting recipes (historical, but the facade rules remain current — see `src/jsMain/README.md`). |
 | [testing-in-consumers.md](testing-in-consumers.md) | How to validate a branch build inside kronos-fna / fna-engine / financial-api. |
 | [financial-api-parity-test.kt.txt](financial-api-parity-test.kt.txt) | Ready-made JVM parity test comparing the Maven artifact against financial-api's duplicated code — first step of their cutover. |

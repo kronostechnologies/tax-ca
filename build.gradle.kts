@@ -140,7 +140,9 @@ val verifyJsExportInventory by tasks.registering {
     dependsOn("jsNodeProductionLibraryDistribution")
     val dtsFile = layout.buildDirectory.file("dist/js/productionLibrary/tax-ca.d.ts")
     val inventoryFile = layout.projectDirectory.file("docs/kmp-migration/js-export-inventory.txt")
+    val objectMethodInventoryFile = layout.projectDirectory.file("docs/kmp-migration/js-object-method-inventory.txt")
     inputs.file(inventoryFile)
+    inputs.file(objectMethodInventoryFile)
     inputs.file(dtsFile)
     doLast {
         val declarations = dtsFile.get().asFile.readText()

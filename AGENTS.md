@@ -27,14 +27,14 @@ One code base, two artifacts:
 |---------------|------|
 | `commonMain`  | **The single source of truth** — all tax data and calculation logic. Idiomatic Kotlin. Compiles to JVM + JS. |
 | `commonTest`  | Test suite ported 1:1 from the legacy jest specs. Runs on **both** JVM and Node — platform math drift fails the build. |
-| `jsMain`      | The npm compatibility facade (`@equisoft/tax-ca`). Preserves legacy TS package names, shapes, and runtime semantics. |
+| `jsMain`      | The npm compatibility boundary (`@equisoft/tax-ca`). Directly exports Kotlin values/functions and adapts legacy JS shapes where required. |
 | `jvmMain`     | The JVM boundary layer (`BigDecimal` views, `java.time` overloads) for services like `financial-api`. |
 | `jvmTest`     | JVM-only tests (BigDecimal views, `java.time` overloads, BigDecimal-exact variants). |
 
 Before adding or modifying code, read the focused READMEs — they take precedence over any assumption:
 
 - [`src/README.md`](src/README.md) — source-set layout, commonMain conventions, **yearly data revision workflow**
-- [`src/jsMain/README.md`](src/jsMain/README.md) — npm facade: plain-object rules, mutation/`spyOn` semantics, adding an export
+- [`src/jsMain/README.md`](src/jsMain/README.md) — npm boundary: direct exports, plain-object rules, mutation/`spyOn` semantics, adding an export
 - [`src/jvmMain/README.md`](src/jvmMain/README.md) — **numeric policy (Double vs BigDecimal)**, `toDecimal()`, BigDecimal-exact variants, `java.time` overloads
 - [`ts-compat/README.md`](ts-compat/README.md) — strict TypeScript consumer-surface check
 - [`dts/README.md`](dts/README.md) — TypeScript declaration overlay and patch mechanism
