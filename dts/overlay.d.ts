@@ -364,6 +364,21 @@ export interface SeniorAssistanceTaxCredit {
     ELIGIBILITY_AGE: number;
 }
 
+export interface AgeAmountTaxCreditParameters {
+    ELIGIBLE_AMOUNT: number;
+    REDUCTION_THRESHOLD: number;
+    REDUCTION_RATE: number;
+    TAX_CREDIT_RATE: number;
+    MAXIMUM_CREDIT: number;
+}
+
+export interface AgeAmountTaxCredits {
+    ELIGIBILITY_AGE: number;
+    FEDERAL: AgeAmountTaxCreditParameters;
+    FEDERAL_WITH_QUEBEC_ABATEMENT: AgeAmountTaxCreditParameters;
+    PROVINCIAL: ByProvince<AgeAmountTaxCreditParameters>;
+}
+
 export interface PremiumRate {
     CA: number;
     QC: number;

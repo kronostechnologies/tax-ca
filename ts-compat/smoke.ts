@@ -4,6 +4,7 @@
 // tax calculation behavior is covered by the Kotlin commonTest suite on JVM and Node.
 
 import {
+    AGE_AMOUNT_TAX_CREDITS,
     Beneficiary,
     BritishColumbiaTrainingAndEducationSavingsGrant as BCTESG,
     ByJurisdiction,
@@ -93,6 +94,10 @@ const rrspMax: number = RRSP.MAX_CONTRIBUTION;
 const tfsaMax: number = TFSA.MAX_CONTRIBUTION;
 const seniorAssistanceMax: number = SENIOR_ASSISTANCE.MAXIMUM_AMOUNT;
 const seniorAssistanceThreshold: number = SENIOR_ASSISTANCE.REDUCTION_THRESHOLD.WITHOUT_SPOUSE;
+const federalAgeAmountMax: number = AGE_AMOUNT_TAX_CREDITS.FEDERAL.MAXIMUM_CREDIT;
+const quebecAgeAmountMax: number = AGE_AMOUNT_TAX_CREDITS.PROVINCIAL.QC.MAXIMUM_CREDIT;
+const quebecAbatedFederalAgeAmountMax: number =
+    AGE_AMOUNT_TAX_CREDITS.FEDERAL_WITH_QUEBEC_ABATEMENT.MAXIMUM_CREDIT;
 
 // RESP
 const respMax: number = RESP.MAX_CONTRIBUTION;

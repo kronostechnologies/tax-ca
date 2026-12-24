@@ -35,6 +35,13 @@ dates before the minimum instead of validating them. The standalone
 `validateRequestDate` helper throws for dates outside the same inclusive,
 residency-adjusted interval.
 
+## Age amount tax credit
+
+`AgeAmountTaxCredits` (npm: `AGE_AMOUNT_TAX_CREDITS`) provides the 2026 parameters.
+The exported `maximumCredit` (npm: `MAXIMUM_CREDIT`) is calculated as the
+eligible amount multiplied by the applicable credit rate, rounded to the nearest
+dollar to match the published table.
+
 ## Yearly data revision workflow
 
 1. Update the values in the relevant `commonMain` data file(s); refresh the
