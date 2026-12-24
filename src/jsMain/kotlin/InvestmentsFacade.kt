@@ -8,7 +8,6 @@
 
 import com.equisoft.taxca.interop.yearMapToJsObject
 import com.equisoft.taxca.investments.CapitalGainsBrackets
-import com.equisoft.taxca.investments.MaxConversionAge
 import com.equisoft.taxca.investments.Rrif
 import com.equisoft.taxca.investments.Rrsp
 import com.equisoft.taxca.investments.Tfsa
@@ -58,9 +57,6 @@ fun getYMPEUnlockingSmallBalancePct(jurisdiction: String, age: Int): Double? {
 }
 
 // ----- locked-in-retirement-account -----
-
-@JsExport
-val MAX_CONVERSION_AGE: Int = MaxConversionAge
 
 @JsExport
 fun getUnlockingPct(jurisdiction: String): Double? =

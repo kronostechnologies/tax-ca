@@ -14,3 +14,10 @@ Tax data and calculation behavior are tested by `src/commonTest` on both JVM and
 JVM-specific behavior is tested in `src/jvmTest`. The migration-only deep parity
 snapshot has been removed so intentional tax-data revisions do not require updating a
 frozen copy of every export and function result.
+
+`export-inventory.cjs` — runtime export check
+
+After strict TypeScript compilation, this check loads the built package and verifies
+top-level exports, documented object methods, and the `dist/misc/code-types` deep
+import. It fails for a missing name or method even if declaration patches happen to
+compile.

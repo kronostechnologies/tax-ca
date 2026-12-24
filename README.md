@@ -44,8 +44,11 @@ before combining them, so refundable reimbursements do not reduce the other
 jurisdiction's tax or make the total tax negative. The total may be zero.
 
 The npm package continues the historical TypeScript library's export names, object
-shapes, and function signatures. Its TypeScript declarations are checked against the
-consumer import surface, while tax data and calculation behavior are tested in Kotlin.
+shapes, and function signatures. Exportable Kotlin scalar values and functions are
+exported directly; a small JS boundary preserves plain mutable objects, JS `Date`,
+object-method dispatch, and deep-import compatibility. TypeScript declarations and
+runtime exports are checked against the consumer import surface, while tax data and
+calculation behavior are tested in Kotlin.
 
 ## Installation & usage — Maven (Kotlin / JVM)
 
@@ -154,6 +157,7 @@ Focused READMEs live next to what they document:
 | [ts-compat/README.md](ts-compat/README.md) | Strict TypeScript check of the npm consumer import surface |
 | [dts/README.md](dts/README.md) | The TypeScript declaration overlay and patch mechanism |
 | [docs/kmp-migration/README.md](docs/kmp-migration/README.md) | Migration history, decisions (D1–D6), validation summary, open items |
+| [docs/kmp-migration/next-version-migration-guide.md](docs/kmp-migration/next-version-migration-guide.md) | Breaking-change inventory and before/after actions for the next npm and Maven migration |
 
 ## Release
 

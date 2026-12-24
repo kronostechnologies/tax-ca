@@ -51,10 +51,13 @@ import {
     TFSA,
     TuitionFees,
 } from '../dist';
+import { FEDERAL_CODE as DEEP_FEDERAL_CODE, PROVINCIAL_CODES as DEEP_PROVINCIAL_CODES } from '../dist/misc/code-types';
 
 // misc / code types
 const province: ProvinceCode = 'QC';
 const federal: FederalCode = FEDERAL_CODE;
+const deepFederal: FederalCode = DEEP_FEDERAL_CODE;
+const deepQuebec: ProvinceCode = DEEP_PROVINCIAL_CODES.QUEBEC;
 const fromNames: ProvinceCode = PROVINCIAL_CODES.QUEBEC;
 const byProvince: ByProvince<number> = TuitionFees.TuitionFeesData;
 const byJurisdiction: Partial<ByJurisdiction<number>> = { CA: 1, QC: 2 };

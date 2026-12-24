@@ -1,9 +1,19 @@
-# jsMain — the npm compatibility facade
+# jsMain — the npm compatibility boundary
 
 This source set makes the Kotlin build a **drop-in continuation** of the historical
 TypeScript package. Files here use the **root package** (no `package` declaration) so
 exports land flat at the module root, matching
 `import { CPP, getEffectiveRate } from '@equisoft/tax-ca'`.
+
+`DirectExports.kt` exports scalar values and functions directly from Kotlin common
+implementations. `*Facade.kt` files remain only for JS-specific adaptation: plain mutable
+objects, legacy property names, JS `Date`, object-method dispatch, or types that Kotlin
+2.3.21 cannot export directly.
+
+The Gradle build verifies the legacy top-level export inventory from
+`docs/kmp-migration/js-export-inventory.txt`. Direct-export migrations must preserve
+every listed name and its consumer-facing behavior, or add an explicit, reviewed
+entry to `docs/kmp-migration/next-version-migration-guide.md`.
 
 The facade's shape was driven by testing against the real consumers (kronos-fna,
 fna-engine) — their test suites revealed usage patterns that value-equality checks
