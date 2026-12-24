@@ -9,6 +9,7 @@ Revised
 package com.equisoft.taxca.investments
 
 import com.equisoft.taxca.taxes.Rate
+import kotlin.js.JsExport
 import kotlin.math.min
 
 val CapitalGainsBrackets: List<Rate> = listOf(
@@ -19,6 +20,7 @@ val CapitalGainsBrackets: List<Rate> = listOf(
     ),
 )
 
+@JsExport
 fun getCapitalGainsTaxableAmount(totalCapitalGains: Double): Double =
     CapitalGainsBrackets.fold(0.0) { taxableAmount, currentBracket ->
         val currentBracketRate = currentBracket.rate

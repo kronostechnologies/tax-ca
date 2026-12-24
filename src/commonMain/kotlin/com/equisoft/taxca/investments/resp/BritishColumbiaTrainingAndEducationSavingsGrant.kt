@@ -8,9 +8,12 @@
 
 package com.equisoft.taxca.investments.resp
 
+import kotlin.js.JsExport
+
 // The TS source merges an interface and a const named
 // `BritishColumbiaTrainingAndEducationSavingsGrant`; Kotlin forbids a top-level class
 // and val sharing a name, so the class carries a `Resp` prefix.
+@JsExport
 data class RespBritishColumbiaTrainingAndEducationSavingsGrant(
     val beneficiaryAgeAllocation: Int,
     val maxGrant: Double,
@@ -21,6 +24,7 @@ data class RespBritishColumbiaTrainingAndEducationSavingsGrant(
         if (beneficiaryAge == beneficiaryAgeAllocation) maxGrant else 0.0
 }
 
+@JsExport
 val BritishColumbiaTrainingAndEducationSavingsGrant: RespBritishColumbiaTrainingAndEducationSavingsGrant =
     RespBritishColumbiaTrainingAndEducationSavingsGrant(
         beneficiaryAgeAllocation = 6,

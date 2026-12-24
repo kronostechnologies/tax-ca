@@ -21,3 +21,6 @@ After strict TypeScript compilation, this check loads the built package and veri
 top-level exports, documented object methods, and the `dist/misc/code-types` deep
 import. It fails for a missing name or method even if declaration patches happen to
 compile.
+
+`direct-exports.test.cjs` exercises the migrated package exports, including their
+common-Kotlin identity, data values, default arguments and tax-data behavior.

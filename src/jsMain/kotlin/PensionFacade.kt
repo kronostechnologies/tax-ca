@@ -14,12 +14,10 @@ import com.equisoft.taxca.pension.Cpp
 import com.equisoft.taxca.pension.DeathBenefit
 import com.equisoft.taxca.pension.FlatBenefit
 import com.equisoft.taxca.pension.MaxPension
-import com.equisoft.taxca.pension.MoneyPurchase
 import com.equisoft.taxca.pension.MonthlyDelay
 import com.equisoft.taxca.pension.PensionableEarnings
 import com.equisoft.taxca.pension.PublicPensionPlan
 import com.equisoft.taxca.pension.Qpp
-import com.equisoft.taxca.pension.Spp
 import com.equisoft.taxca.pension.SurvivorRate
 import kotlin.js.Date
 
@@ -184,22 +182,3 @@ fun getPublicPensionRequestDateFactor(
     requestDate.toLocalDateUtc(),
     customReferenceDate?.toLocalDateUtc(),
 )
-
-private fun buildMoneyPurchaseJs(): dynamic {
-    val obj = js("{}")
-    obj.MAX_CONTRIBUTION = MoneyPurchase.maxContribution
-    return obj
-}
-
-@JsExport
-val MONEY_PURCHASE: dynamic = buildMoneyPurchaseJs()
-
-private fun buildSppJs(): dynamic {
-    val obj = js("{}")
-    obj.MAX_BRIDGE_BENEFIT_AGE = Spp.maxBridgeBenefitAge
-    obj.MIN_AGE = Spp.minAge
-    return obj
-}
-
-@JsExport
-val SPP: dynamic = buildSppJs()

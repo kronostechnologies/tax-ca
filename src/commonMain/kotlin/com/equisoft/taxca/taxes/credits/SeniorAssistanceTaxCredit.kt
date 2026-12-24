@@ -7,11 +7,16 @@ Revised
 */
 package com.equisoft.taxca.taxes.credits
 
+import kotlin.js.JsExport
+import kotlin.js.JsName
+
+@JsExport
 data class SeniorAssistanceReductionThreshold(
     val withSpouse: Double,
     val withoutSpouse: Double,
 )
 
+@JsExport
 data class SeniorAssistanceTaxCredit(
     val maximumAmount: Double,
     val reductionThreshold: SeniorAssistanceReductionThreshold,
@@ -19,6 +24,8 @@ data class SeniorAssistanceTaxCredit(
     val eligibilityAge: Int,
 )
 
+@JsExport
+@JsName("SENIOR_ASSISTANCE")
 val SeniorAssistance: SeniorAssistanceTaxCredit = SeniorAssistanceTaxCredit(
     maximumAmount = 2000.0,
     reductionThreshold = SeniorAssistanceReductionThreshold(

@@ -10,16 +10,23 @@ Revised
  */
 package com.equisoft.taxca.taxes
 
+import kotlin.js.JsExport
+import kotlin.js.JsName
+
+@JsExport
 data class PremiumRate(
     val ca: Double,
     val qc: Double,
 )
 
+@JsExport
 data class EmploymentInsurance(
     val maxInsurableEarnings: Double,
     val premiumRates: PremiumRate,
 )
 
+@JsExport
+@JsName("EI")
 val Ei: EmploymentInsurance = EmploymentInsurance(
     maxInsurableEarnings = 68900.0,
     premiumRates = PremiumRate(

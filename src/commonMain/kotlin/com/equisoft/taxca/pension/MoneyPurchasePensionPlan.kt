@@ -8,10 +8,16 @@ Revised
 
 package com.equisoft.taxca.pension
 
+import kotlin.js.JsExport
+import kotlin.js.JsName
+
+@JsExport
 data class MoneyPurchasePensionPlan(
     val maxContribution: Double,
 )
 
+@JsExport
+@JsName("MONEY_PURCHASE")
 val MoneyPurchase: MoneyPurchasePensionPlan = MoneyPurchasePensionPlan(
     maxContribution = 35390.0,
 )

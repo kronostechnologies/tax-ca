@@ -12,6 +12,7 @@ package com.equisoft.taxca.taxes
 import com.equisoft.taxca.misc.Jurisdiction
 import com.equisoft.taxca.utils.maxBy
 import com.equisoft.taxca.utils.roundToPrecision
+import kotlin.js.JsExport
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
@@ -278,11 +279,14 @@ private fun getSurtaxRates(code: Jurisdiction): List<Rate> = TaxBrackets.getValu
 
 fun getFederalTaxRates(): List<Rate> = getTaxRates(Jurisdiction.CA)
 
+@JsExport
 fun getFederalBaseTaxAmount(grossIncome: Double, inflationRate: Double = 0.0, yearsToInflate: Double = 0.0): Double =
     getTaxAmount(getFederalTaxRates(), grossIncome, inflationRate, yearsToInflate)
 
+@JsExport
 fun getFederalTaxCreditRate(): Double = TaxBrackets.getValue(Jurisdiction.CA).taxCreditRate
 
+@JsExport
 fun getFederalBasicPersonalAmount(
     grossIncome: Double,
     inflationRate: Double,
@@ -306,6 +310,7 @@ fun getFederalBasicPersonalAmount(
     return maxBPA - reduction
 }
 
+@JsExport
 fun getFederalBaseCredit(grossIncome: Double, inflationRate: Double, yearsToInflate: Double): Double {
     val bpa = getFederalBasicPersonalAmount(grossIncome, inflationRate, yearsToInflate)
     val baseTaxCredit = bpa * getFederalTaxCreditRate()

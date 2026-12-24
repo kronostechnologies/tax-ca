@@ -8,8 +8,11 @@
 
 package com.equisoft.taxca.investments.resp
 
+import kotlin.js.JsExport
+
 // The TS source merges an interface and a const named `CanadaLearningBond`; Kotlin forbids
 // a top-level class and val sharing a name, so the class carries a `Resp` prefix.
+@JsExport
 data class RespCanadaLearningBond(
     val openingYearClb: Double,
     val yearlyClb: Double,
@@ -27,6 +30,7 @@ data class RespCanadaLearningBond(
     }
 }
 
+@JsExport
 val CanadaLearningBond: RespCanadaLearningBond = RespCanadaLearningBond(
     openingYearClb = 500.0,
     yearlyClb = 100.0,

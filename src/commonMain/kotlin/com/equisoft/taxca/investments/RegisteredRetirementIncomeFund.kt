@@ -12,6 +12,7 @@ Revised
 package com.equisoft.taxca.investments
 
 import com.equisoft.taxca.utils.roundToPrecision
+import kotlin.js.JsExport
 
 data class RegisteredRetirementIncomeFund(
     val minWithdrawalPct: Map<Int, Double>,
@@ -68,6 +69,7 @@ val Rrif: RegisteredRetirementIncomeFund = RegisteredRetirementIncomeFund(
     ),
 )
 
+@JsExport
 fun getMinimumWithdrawalPercentage(beginningOfYearAge: Int): Double {
     val pct = if (beginningOfYearAge >= 71) {
         Rrif.minWithdrawalPct.getValue(beginningOfYearAge)

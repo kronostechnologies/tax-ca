@@ -17,6 +17,10 @@ Revised
 
 package com.equisoft.taxca.misc
 
+import kotlin.js.JsExport
+import kotlin.js.JsName
+
+@JsExport
 data class PPPIncreaseFactor(
     val firstYear: Double,
     val secondYear: Double,
@@ -27,6 +31,8 @@ data class PPPIncreaseFactor(
     val seventhYear: Double,
 )
 
+@JsExport
+@JsName("PPP_INCREASE_FACTOR")
 val PppIncreaseFactor: PPPIncreaseFactor = PPPIncreaseFactor(
     firstYear = 0.84,
     secondYear = 0.84,

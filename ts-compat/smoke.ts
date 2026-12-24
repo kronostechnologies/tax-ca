@@ -60,10 +60,10 @@ const deepQuebec: ProvinceCode = DEEP_PROVINCIAL_CODES.QUEBEC;
 const fromNames: ProvinceCode = PROVINCIAL_CODES.QUEBEC;
 const byProvince: ByProvince<number> = TuitionFees.TuitionFeesData;
 const byJurisdiction: Partial<ByJurisdiction<number>> = { CA: 1, QC: 2 };
-const inflation: number = IPF.INFLATION;
-const deprecatedAlias: number = IPF.RETURN_RATES.INTL_DEVELOPED_MARKET_EQUITIES;
+const inflation: number = IPF.inflation;
+const foreignEquities: number = IPF.returnRates.foreignDevelopedMarketEquities;
 const maleLifeExpectancy: number = LIFE_EXPECTANCY.MALE[65];
-const increaseFactor: number = PPP_INCREASE_FACTOR.FIRST_YEAR;
+const increaseFactor: number = PPP_INCREASE_FACTOR.firstYear;
 
 // pension
 const rules: Rules = QPP;
@@ -72,13 +72,13 @@ const rates: ContributionRates = QPP.CONTRIBUTION_RATES;
 const ympeHistory: number = CPP.MAX_INCOME[2026];
 const cppFactor: number = CPP.getRequestDateFactor(new Date('1960-01-01'), new Date('2025-01-01'));
 const oasAmount: number = OAS.getMonthlyOASAmount(new Date('1960-01-01'), new Date('2025-06-01'), 0);
-const dbMax: number = DEFINED_BENEFIT.MAX_CONTRIBUTION;
+const dbMax: number = DEFINED_BENEFIT.maxContribution;
 
 // taxes
 const qcBracketRate: Rate = TAX_BRACKETS.QC.RATES[0];
 const bpa: number | { MIN: number; MAX: number } = TAX_BRACKETS.CA.BASIC_PERSONAL_AMOUNT;
-const eiRate: number = EI.PREMIUM_RATES.CA;
-const qpipMax: number = QPIP.MAX_INSURABLE_EARNINGS;
+const eiRate: number = EI.premiumRates.ca;
+const qpipMax: number = QPIP.maxInsurableEarnings;
 const eligibleGrossUp: number = ELIGIBLE_DIVIDEND.GROSS_UP + NON_ELIGIBLE_DIVIDEND.GROSS_UP;
 const effective: number = getEffectiveRate(province, 100000, 0.02, 10);
 const effectiveWithCredits: number = getEffectiveRate(province, 100000, 0.02, 10, 2000, 1000);
@@ -92,14 +92,14 @@ const taxableGains: number = getCapitalGainsTaxableAmount(10000);
 const unlockable: boolean = canUnlock(province);
 const convertible: boolean = canConvert(FEDERAL_CODE, 55);
 const conversionRules = getConversionRules(province);
-const rrspMax: number = RRSP.MAX_CONTRIBUTION;
-const tfsaMax: number = TFSA.MAX_CONTRIBUTION;
-const seniorAssistanceMax: number = SENIOR_ASSISTANCE.MAXIMUM_AMOUNT;
-const seniorAssistanceThreshold: number = SENIOR_ASSISTANCE.REDUCTION_THRESHOLD.WITHOUT_SPOUSE;
+const rrspMax: number = RRSP.maxContribution;
+const tfsaMax: number = TFSA.maxContribution;
+const seniorAssistanceMax: number = SENIOR_ASSISTANCE.maximumAmount;
+const seniorAssistanceThreshold: number = SENIOR_ASSISTANCE.reductionThreshold.withoutSpouse;
 
 // RESP
-const respMax: number = RESP.MAX_CONTRIBUTION;
-const beneficiary: Beneficiary = { MAX_AGE: 0, MAX_AGE_FOR_TRANSFER: 0, MIN_AGE_FOR_TRANSFER: 0 } as unknown as Beneficiary;
+const respMax: number = RESP.maxContribution;
+const beneficiaryAge: number = Beneficiary.maxAge;
 const cesgGrant: typeof CESG = CESG;
 const clbAmount: typeof CLB = CLB;
 const qesi: typeof QESI = QESI;
@@ -112,10 +112,10 @@ const clamped: number = clamp(5, 0, 10);
 const rounded: number = roundToPrecision(1.2345, 2);
 
 export const witness = {
-    province, federal, fromNames, byProvince, byJurisdiction, inflation, deprecatedAlias,
+    province, federal, fromNames, byProvince, byJurisdiction, inflation, foreignEquities,
     maleLifeExpectancy, increaseFactor, rules, earnings, rates, ympeHistory, cppFactor,
     oasAmount, dbMax, qcBracketRate, bpa, eiRate, qpipMax, eligibleGrossUp, effective, effectiveWithCredits, totalWithCredits,
     maxMarginal, federalBpa, rate, taxableGains, unlockable, convertible, conversionRules,
-    rrspMax, tfsaMax, respMax, beneficiary, cesgGrant, clbAmount, qesi, bctesg, months, age,
+    rrspMax, tfsaMax, respMax, beneficiaryAge, cesgGrant, clbAmount, qesi, bctesg, months, age,
     seniorAssistanceMax, seniorAssistanceThreshold, clamped, rounded,
 };

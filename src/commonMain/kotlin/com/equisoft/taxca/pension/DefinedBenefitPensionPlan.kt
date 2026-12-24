@@ -8,10 +8,16 @@ Revised
 
 package com.equisoft.taxca.pension
 
+import kotlin.js.JsExport
+import kotlin.js.JsName
+
+@JsExport
 data class DefinedBenefitPensionPlan(
     val maxContribution: Double,
 )
 
+@JsExport
+@JsName("DEFINED_BENEFIT")
 val DefinedBenefit: DefinedBenefitPensionPlan = DefinedBenefitPensionPlan(
     maxContribution = 3932.22,
 )

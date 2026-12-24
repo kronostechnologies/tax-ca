@@ -6,12 +6,16 @@ Revised
 package com.equisoft.taxca.investments
 
 import com.equisoft.taxca.misc.Jurisdiction
+import kotlin.js.JsExport
+import kotlin.js.JsName
 
 data class ConversionRule(
     val minimumAge: Int,
     val maximumAge: Int,
 )
 
+@JsExport
+@JsName("MAX_CONVERSION_AGE")
 const val MaxConversionAge: Int = 71
 
 private val federalConversionRule: ConversionRule = ConversionRule(

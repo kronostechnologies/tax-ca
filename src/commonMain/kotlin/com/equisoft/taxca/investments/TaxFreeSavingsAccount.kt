@@ -9,6 +9,10 @@ Revised
 
 package com.equisoft.taxca.investments
 
+import kotlin.js.JsExport
+import kotlin.js.JsName
+
+@JsExport
 data class TaxFreeSavingsAccount(
     val maxContribution: Double,
     /**
@@ -20,6 +24,8 @@ data class TaxFreeSavingsAccount(
     val updateYear: Int,
 )
 
+@JsExport
+@JsName("TFSA")
 val Tfsa: TaxFreeSavingsAccount = TaxFreeSavingsAccount(
     maxContribution = 7000.0,
     unroundedMaxContribution = 6893.0,

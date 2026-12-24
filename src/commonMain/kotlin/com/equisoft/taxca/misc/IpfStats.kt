@@ -8,6 +8,10 @@ Revised
 
 package com.equisoft.taxca.misc
 
+import kotlin.js.JsExport
+import kotlin.js.JsName
+
+@JsExport
 data class ReturnRates(
     val shortTerm: Double,
     val fixedIncome: Double,
@@ -20,6 +24,7 @@ data class ReturnRates(
     val dynamicPortfolio: Double,
 )
 
+@JsExport
 data class IPFStatistics(
     val inflation: Double,
     val performanceRate: Double,
@@ -28,6 +33,8 @@ data class IPFStatistics(
     val borrowingRate: Double,
 )
 
+@JsExport
+@JsName("IPF")
 val Ipf: IPFStatistics = IPFStatistics(
     inflation = 0.021,
     performanceRate = 0.01,

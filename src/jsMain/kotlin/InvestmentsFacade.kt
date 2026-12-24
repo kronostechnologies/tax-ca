@@ -9,15 +9,11 @@
 import com.equisoft.taxca.interop.yearMapToJsObject
 import com.equisoft.taxca.investments.CapitalGainsBrackets
 import com.equisoft.taxca.investments.Rrif
-import com.equisoft.taxca.investments.Rrsp
-import com.equisoft.taxca.investments.Tfsa
 import com.equisoft.taxca.investments.canConvert as commonCanConvert
 import com.equisoft.taxca.investments.canUnlock as commonCanUnlock
 import com.equisoft.taxca.investments.federalMaxWithdrawalPct as commonFederalMaxWithdrawalPct
-import com.equisoft.taxca.investments.getCapitalGainsTaxableAmount as commonGetCapitalGainsTaxableAmount
 import com.equisoft.taxca.investments.getConversionRules as commonGetConversionRules
 import com.equisoft.taxca.investments.getMaxWithdrawalPct as commonGetMaxWithdrawalPct
-import com.equisoft.taxca.investments.getMinimumWithdrawalPercentage as commonGetMinimumWithdrawalPercentage
 import com.equisoft.taxca.investments.getUnlockingPct as commonGetUnlockingPct
 import com.equisoft.taxca.investments.getYMPEUnlockingSmallBalancePct as commonGetYMPEUnlockingSmallBalancePct
 import com.equisoft.taxca.investments.othersMaxWithdrawalPct as commonOthersMaxWithdrawalPct
@@ -99,10 +95,6 @@ private fun buildCapitalGainsBrackets(): dynamic {
 @JsExport
 val CAPITAL_GAINS_BRACKETS: dynamic = buildCapitalGainsBrackets()
 
-@JsExport
-fun getCapitalGainsTaxableAmount(totalCapitalGains: Double): Double =
-    commonGetCapitalGainsTaxableAmount(totalCapitalGains)
-
 // ----- registered-retirement-income-fund -----
 
 private fun buildRrif(): dynamic {
@@ -113,36 +105,3 @@ private fun buildRrif(): dynamic {
 
 @JsExport
 val RRIF: dynamic = buildRrif()
-
-@JsExport
-fun getMinimumWithdrawalPercentage(beginningOfYearAge: Int): Double =
-    commonGetMinimumWithdrawalPercentage(beginningOfYearAge)
-
-// ----- registered-retirement-savings-plan -----
-
-private fun buildRrsp(): dynamic {
-    val obj = js("{}")
-    val conversionAge = js("{}")
-    conversionAge.MIN = Rrsp.conversionAge.min
-    conversionAge.MAX = Rrsp.conversionAge.max
-    obj.CONVERSION_AGE = conversionAge
-    obj.MAX_CONTRIBUTION = Rrsp.maxContribution
-    return obj
-}
-
-@JsExport
-val RRSP: dynamic = buildRrsp()
-
-// ----- tax-free-savings-account -----
-
-private fun buildTfsa(): dynamic {
-    val obj = js("{}")
-    obj.MAX_CONTRIBUTION = Tfsa.maxContribution
-    obj.UNROUNDED_MAX_CONTRIBUTION = Tfsa.unroundedMaxContribution
-    obj.ROUNDING_FACTOR = Tfsa.roundingFactor
-    obj.UPDATE_YEAR = Tfsa.updateYear
-    return obj
-}
-
-@JsExport
-val TFSA: dynamic = buildTfsa()

@@ -53,39 +53,25 @@ val dtsConstTypes = mapOf(
     "federalMaxWithdrawalPct" to "MaxWithdrawalPctByAge",
     "CAPITAL_GAINS_BRACKETS" to "Rate[]",
     "RRIF" to "RegisteredRetirementIncomeFund",
-    "RRSP" to "RegisteredRetirementSavingsPlan",
-    "TFSA" to "TaxFreeSavingsAccount",
     "PROVINCIAL_CODES" to "{ [key in ProvinceName]: ProvinceCode }",
     "CONSUMER_PRICE_INDEX" to "ConsumerPriceIndex",
-    "IPF" to "IPFStatistics",
     "LIFE_EXPECTANCY" to "CombinedLifeExpectancy",
-    "PPP_INCREASE_FACTOR" to "PPPIncreaseFactor",
     "OAS" to "OldAgeSecurity",
     "CPP" to "PublicPensionPlan",
     "QPP" to "PublicPensionPlan",
-    "MONEY_PURCHASE" to "MoneyPurchasePensionPlan",
-    "SPP" to "SupplementalPensionPlan",
-    "RESP" to "{ MAX_CONTRIBUTION: number }",
-    "Beneficiary" to "Beneficiary",
     "IncomeLevel" to "IncomeLevel",
     "CanadaEducationSavingsGrant" to "SavingsGrant",
     "QuebecEducationSavingsIncentive" to "SavingsGrant",
-    "CanadaLearningBond" to "CanadaLearningBond",
-    "BritishColumbiaTrainingAndEducationSavingsGrant" to "BritishColumbiaTrainingAndEducationSavingsGrant",
     "TuitionFees" to "TuitionFees",
-    "DEFINED_BENEFIT" to "DefinedBenefitPensionPlan",
     "TAX_BRACKETS" to "TaxBrackets",
-    "EI" to "EmploymentInsurance",
-    "QPIP" to "QuebecParentalInsurancePlan",
     "NON_ELIGIBLE_DIVIDEND" to "DividendTaxCreditRate",
     "ELIGIBLE_DIVIDEND" to "DividendTaxCreditRate",
-    "SENIOR_ASSISTANCE" to "SeniorAssistanceTaxCredit",
 )
 
 // Exact-line signature patches (legacy signatures; overlay declares the types).
 val dtsLinePatches = mapOf(
-    "export declare const FEDERAL_CODE: string;"
-        to "export declare const FEDERAL_CODE: FederalCode;",
+    "const FEDERAL_CODE: string;"
+        to "const FEDERAL_CODE: FederalCode;",
     "export declare function getConversionRules(jurisdiction: string): any;"
         to "export declare function getConversionRules(jurisdiction: string): ConversionRule | null;",
     "export declare function getPublicPensionRequestDateFactor(plan: any, birthDate: Date, requestDate: Date, customReferenceDate?: Nullable<Date>): number;"
@@ -150,7 +136,7 @@ val verifyJsExportInventory by tasks.registering {
             .map(String::trim)
             .filter { it.isNotEmpty() && !it.startsWith("#") }
             .filter { name ->
-                !Regex("""\b(?:export declare const|export declare function|export declare enum)\s+$name\b""")
+                !Regex("""\b(?:(?:export declare )?(?:const|function|enum))\s+${Regex.escape(name)}\b""")
                     .containsMatchIn(declarations)
             }
         require(missing.isEmpty()) {
@@ -174,8 +160,42 @@ val assembleNpmDist by tasks.registering(Copy::class) {
     into(layout.projectDirectory.dir("dist"))
     doLast {
         val dist = layout.projectDirectory.dir("dist").asFile
-        dist.resolve("index.js").writeText("module.exports = require('./tax-ca.js');\n")
-        dist.resolve("index.d.ts").writeText("export * from './tax-ca';\n")
+        dist.resolve("index.js").writeText(
+            """
+            const api = require('./tax-ca.js');
+            module.exports = Object.assign(api, api.com.equisoft.taxca.utils, api.com.equisoft.taxca.investments, api.com.equisoft.taxca.investments.resp, api.com.equisoft.taxca.pension, api.com.equisoft.taxca.misc, api.com.equisoft.taxca.taxes, api.com.equisoft.taxca.taxes.credits);
+            """.trimIndent() + "\n",
+        )
+        dist.resolve("index.d.ts").writeText(
+            """
+            import { com } from './tax-ca';
+            export * from './tax-ca';
+            export import clamp = com.equisoft.taxca.utils.clamp;
+            export import roundToPrecision = com.equisoft.taxca.utils.roundToPrecision;
+            export import getCapitalGainsTaxableAmount = com.equisoft.taxca.investments.getCapitalGainsTaxableAmount;
+            export import getMinimumWithdrawalPercentage = com.equisoft.taxca.investments.getMinimumWithdrawalPercentage;
+            export import RRSP = com.equisoft.taxca.investments.RRSP;
+            export import TFSA = com.equisoft.taxca.investments.TFSA;
+            export import DEFINED_BENEFIT = com.equisoft.taxca.pension.DEFINED_BENEFIT;
+            export import MONEY_PURCHASE = com.equisoft.taxca.pension.MONEY_PURCHASE;
+            export import SPP = com.equisoft.taxca.pension.SPP;
+            export import MAX_CONVERSION_AGE = com.equisoft.taxca.investments.MAX_CONVERSION_AGE;
+            export import FEDERAL_CODE = com.equisoft.taxca.misc.FEDERAL_CODE;
+            export import RESP = com.equisoft.taxca.investments.resp.RESP;
+            export import Beneficiary = com.equisoft.taxca.investments.resp.Beneficiary;
+            export import CanadaLearningBond = com.equisoft.taxca.investments.resp.CanadaLearningBond;
+            export import BritishColumbiaTrainingAndEducationSavingsGrant = com.equisoft.taxca.investments.resp.BritishColumbiaTrainingAndEducationSavingsGrant;
+            export import getFederalBaseTaxAmount = com.equisoft.taxca.taxes.getFederalBaseTaxAmount;
+            export import getFederalTaxCreditRate = com.equisoft.taxca.taxes.getFederalTaxCreditRate;
+            export import getFederalBasicPersonalAmount = com.equisoft.taxca.taxes.getFederalBasicPersonalAmount;
+            export import getFederalBaseCredit = com.equisoft.taxca.taxes.getFederalBaseCredit;
+            export import EI = com.equisoft.taxca.taxes.EI;
+            export import QPIP = com.equisoft.taxca.taxes.QPIP;
+            export import SENIOR_ASSISTANCE = com.equisoft.taxca.taxes.credits.SENIOR_ASSISTANCE;
+            export import IPF = com.equisoft.taxca.misc.IPF;
+            export import PPP_INCREASE_FACTOR = com.equisoft.taxca.misc.PPP_INCREASE_FACTOR;
+            """.trimIndent() + "\n",
+        )
         // Deep-import shim: fna-engine imports @equisoft/tax-ca/dist/misc/code-types
         // (18 call sites) — keep that path alive (decision D5).
         val misc = dist.resolve("misc").apply { mkdirs() }

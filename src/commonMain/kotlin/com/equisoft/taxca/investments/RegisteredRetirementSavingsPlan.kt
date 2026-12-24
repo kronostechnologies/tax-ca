@@ -11,16 +11,23 @@ Revised
 
 package com.equisoft.taxca.investments
 
+import kotlin.js.JsExport
+import kotlin.js.JsName
+
+@JsExport
 data class ConversionAge(
     val min: Int,
     val max: Int,
 )
 
+@JsExport
 data class RegisteredRetirementSavingsPlan(
     val conversionAge: ConversionAge,
     val maxContribution: Double,
 )
 
+@JsExport
+@JsName("RRSP")
 val Rrsp: RegisteredRetirementSavingsPlan = RegisteredRetirementSavingsPlan(
     conversionAge = ConversionAge(
         min = 0,

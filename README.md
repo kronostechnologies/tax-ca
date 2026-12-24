@@ -43,12 +43,10 @@ when refundable credits exceed the tax remaining after non-refundable credits.
 before combining them, so refundable reimbursements do not reduce the other
 jurisdiction's tax or make the total tax negative. The total may be zero.
 
-The npm package continues the historical TypeScript library's export names, object
-shapes, and function signatures. Exportable Kotlin scalar values and functions are
-exported directly; a small JS boundary preserves plain mutable objects, JS `Date`,
-object-method dispatch, and deep-import compatibility. TypeScript declarations and
-runtime exports are checked against the consumer import surface, while tax data and
-calculation behavior are tested in Kotlin.
+The npm package retains the historical export names while migrating to direct Kotlin
+exports. Some data objects now use Kotlin property names and class instances; see the
+[migration guide](docs/kmp-migration/next-version-migration-guide.md). The remaining
+JS boundary still adapts legacy objects and dates.
 
 ## Installation & usage — Maven (Kotlin / JVM)
 

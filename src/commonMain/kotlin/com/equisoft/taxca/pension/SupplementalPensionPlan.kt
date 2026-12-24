@@ -10,11 +10,17 @@ Last revision
 
 package com.equisoft.taxca.pension
 
+import kotlin.js.JsExport
+import kotlin.js.JsName
+
+@JsExport
 data class SupplementalPensionPlan(
     val maxBridgeBenefitAge: Int,
     val minAge: Int,
 )
 
+@JsExport
+@JsName("SPP")
 val Spp: SupplementalPensionPlan = SupplementalPensionPlan(
     maxBridgeBenefitAge = 65,
     minAge = 55,

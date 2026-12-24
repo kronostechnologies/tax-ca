@@ -1,8 +1,8 @@
 // JS compatibility facade for src/taxes (see api-baseline.md).
 //
 // Exported data consts are plain JS objects (own, writable properties) so consumers can
-// spread and mutate them like the legacy package. The income-tax amount, total, and
-// effective-rate functions delegate to commonMain instead of reading TAX_BRACKETS at runtime.
+// spread and mutate them like the legacy package. Some tax calculations are exported
+// directly from commonMain and do not read this copy of TAX_BRACKETS.
 
 @file:OptIn(ExperimentalJsExport::class)
 @file:Suppress("ClassName", "PropertyName", "NON_EXPORTABLE_TYPE", "TooManyFunctions")
@@ -12,9 +12,6 @@ import com.equisoft.taxca.misc.Jurisdiction
 import com.equisoft.taxca.taxes.credits.DividendTaxCreditRate as CommonDividendTaxCreditRate
 import com.equisoft.taxca.taxes.credits.EligibleDividend
 import com.equisoft.taxca.taxes.credits.NonEligibleDividend
-import com.equisoft.taxca.taxes.credits.SeniorAssistance
-import com.equisoft.taxca.taxes.Ei
-import com.equisoft.taxca.taxes.Qpip
 import com.equisoft.taxca.taxes.Rate as CommonRate
 import com.equisoft.taxca.taxes.TaxBracket as CommonTaxBracket
 import com.equisoft.taxca.taxes.TaxBrackets as CommonTaxBrackets
@@ -95,9 +92,7 @@ private fun buildTaxBrackets(): dynamic {
 @JsExport
 val TAX_BRACKETS: dynamic = buildTaxBrackets()
 
-// --- Current-state readers: every income-tax function below reads the exported
-// --- TAX_BRACKETS object at call time (like legacy `TAX_BRACKETS[code]` reads),
-// --- so consumer mutations of TAX_BRACKETS affect the computations.
+// Remaining facade calculations use these readers to observe TAX_BRACKETS mutations.
 
 private fun currentBracket(code: String): dynamic = TAX_BRACKETS[code]
 
@@ -120,15 +115,6 @@ private fun currentBpaMax(code: String): Double {
     }
 }
 
-private fun currentBpaMin(code: String): Double {
-    val bpaConfig = currentBracket(code).BASIC_PERSONAL_AMOUNT
-    return if (jsTypeOf(bpaConfig) == "number") {
-        bpaConfig.unsafeCast<Double>()
-    } else {
-        bpaConfig.MIN.unsafeCast<Double>()
-    }
-}
-
 private fun inflate(amount: Double, inflationRate: Double, yearsToInflate: Double): Double =
     amount * (1 + inflationRate).pow(yearsToInflate)
 
@@ -146,43 +132,6 @@ fun getTaxRates(code: String): dynamic = ratesToJs(currentTaxRates(code))
 
 @JsExport
 fun getFederalTaxRates(): dynamic = getTaxRates("CA")
-
-@JsExport
-fun getFederalBaseTaxAmount(grossIncome: Double, inflationRate: Double = 0.0, yearsToInflate: Double = 0.0): Double =
-    commonGetTaxAmount(currentTaxRates("CA"), grossIncome, inflationRate, yearsToInflate)
-
-@JsExport
-fun getFederalTaxCreditRate(): Double = currentBracket("CA").TAX_CREDIT_RATE.unsafeCast<Double>()
-
-@JsExport
-fun getFederalBasicPersonalAmount(
-    grossIncome: Double,
-    inflationRate: Double,
-    yearsToInflate: Double,
-): Double {
-    val maxBPA = currentBpaMax("CA")
-    val minBPA = currentBpaMin("CA")
-    val bonus = maxBPA - minBPA
-    val rates = currentTaxRates("CA")
-    val lowerThreshold = inflate(rates[rates.size - 2].from, inflationRate, yearsToInflate)
-    val upperThreshold = inflate(rates[rates.size - 2].to, inflationRate, yearsToInflate)
-
-    if (grossIncome <= lowerThreshold) {
-        return maxBPA
-    }
-    if (grossIncome >= upperThreshold) {
-        return minBPA
-    }
-    val reduction = bonus * (grossIncome - lowerThreshold) / (upperThreshold - lowerThreshold)
-    return maxBPA - reduction
-}
-
-@JsExport
-fun getFederalBaseCredit(grossIncome: Double, inflationRate: Double, yearsToInflate: Double): Double {
-    val bpa = getFederalBasicPersonalAmount(grossIncome, inflationRate, yearsToInflate)
-    val baseTaxCredit = bpa * getFederalTaxCreditRate()
-    return inflate(baseTaxCredit, inflationRate, yearsToInflate)
-}
 
 @JsExport
 fun getProvincialAbatement(province: String, federalTaxAmount: Double): Double =
@@ -353,36 +302,6 @@ fun getEffectiveRate(
     federalRefundableTaxCredits,
 )
 
-// ----- employment-insurance -----
-
-private fun buildEi(): dynamic {
-    val obj = js("{}")
-    obj.MAX_INSURABLE_EARNINGS = Ei.maxInsurableEarnings
-    val premiumRates = js("{}")
-    premiumRates.CA = Ei.premiumRates.ca
-    premiumRates.QC = Ei.premiumRates.qc
-    obj.PREMIUM_RATES = premiumRates
-    return obj
-}
-
-@JsExport
-val EI: dynamic = buildEi()
-
-// ----- quebec-parental-insurance-plan -----
-
-private fun buildQpip(): dynamic {
-    val obj = js("{}")
-    obj.MAX_INSURABLE_EARNINGS = Qpip.maxInsurableEarnings
-    val premiumRates = js("{}")
-    premiumRates.SELF_EMPLOYED = Qpip.premiumRates.selfEmployed
-    premiumRates.SALARIED = Qpip.premiumRates.salaried
-    obj.PREMIUM_RATES = premiumRates
-    return obj
-}
-
-@JsExport
-val QPIP: dynamic = buildQpip()
-
 // ----- dividend-credit -----
 
 private fun dividendTaxCreditRateToJs(credit: CommonDividendTaxCreditRate): dynamic {
@@ -411,20 +330,3 @@ val NON_ELIGIBLE_DIVIDEND: dynamic = dividendTaxCreditRateToJs(NonEligibleDivide
 
 @JsExport
 val ELIGIBLE_DIVIDEND: dynamic = dividendTaxCreditRateToJs(EligibleDividend)
-
-// ----- senior-assistance-tax-credit -----
-
-private fun buildSeniorAssistance(): dynamic {
-    val obj = js("{}")
-    obj.MAXIMUM_AMOUNT = SeniorAssistance.maximumAmount
-    val reductionThreshold = js("{}")
-    reductionThreshold.WITH_SPOUSE = SeniorAssistance.reductionThreshold.withSpouse
-    reductionThreshold.WITHOUT_SPOUSE = SeniorAssistance.reductionThreshold.withoutSpouse
-    obj.REDUCTION_THRESHOLD = reductionThreshold
-    obj.REDUCTION_RATE = SeniorAssistance.reductionRate
-    obj.ELIGIBILITY_AGE = SeniorAssistance.eligibilityAge
-    return obj
-}
-
-@JsExport
-val SENIOR_ASSISTANCE: dynamic = buildSeniorAssistance()

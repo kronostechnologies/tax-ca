@@ -8,40 +8,14 @@
 @file:OptIn(ExperimentalJsExport::class)
 @file:Suppress("ClassName", "PropertyName", "NON_EXPORTABLE_TYPE")
 
-import com.equisoft.taxca.investments.resp.Beneficiary as CommonBeneficiary
-import com.equisoft.taxca.investments.resp.BritishColumbiaTrainingAndEducationSavingsGrant as CommonBctesg
 import com.equisoft.taxca.investments.resp.CanadaEducationSavingsGrant as CommonCesg
-import com.equisoft.taxca.investments.resp.CanadaLearningBond as CommonClb
 import com.equisoft.taxca.investments.resp.IncomeLevel as CommonIncomeLevel
 import com.equisoft.taxca.investments.resp.IncomeLevelType as CommonIncomeLevelType
 import com.equisoft.taxca.investments.resp.QuebecEducationSavingsIncentive as CommonQesi
-import com.equisoft.taxca.investments.resp.Resp as CommonResp
 import com.equisoft.taxca.investments.resp.SavingsGrant as CommonSavingsGrant
 import com.equisoft.taxca.investments.resp.SuppGrantPercent as CommonSuppGrantPercent
 import com.equisoft.taxca.investments.resp.TuitionFees as CommonTuitionFees
 import com.equisoft.taxca.misc.Jurisdiction
-
-// ----- index.ts -----
-
-private fun buildResp(): dynamic {
-    val obj = js("{}")
-    obj.MAX_CONTRIBUTION = CommonResp.maxContribution
-    return obj
-}
-
-@JsExport
-val RESP: dynamic = buildResp()
-
-// ----- beneficiary.ts -----
-
-private fun buildBeneficiary(): dynamic {
-    val obj = js("{}")
-    obj.MAX_AGE = CommonBeneficiary.maxAge
-    return obj
-}
-
-@JsExport
-val Beneficiary: dynamic = buildBeneficiary()
 
 // ----- income-level.ts -----
 
@@ -164,44 +138,6 @@ val CanadaEducationSavingsGrant: dynamic = buildSavingsGrant(CommonCesg)
 
 @JsExport
 val QuebecEducationSavingsIncentive: dynamic = buildSavingsGrant(CommonQesi)
-
-// ----- canada-learning-bond.ts -----
-
-private fun buildCanadaLearningBond(): dynamic {
-    val obj = js("{}")
-    obj.OPENING_YEAR_CLB = CommonClb.openingYearClb
-    obj.YEARLY_CLB = CommonClb.yearlyClb
-    obj.MAX_BENEFICIARY_AGE = CommonClb.maxBeneficiaryAge
-    obj.getTotalForAYear = { income: Double, beneficiaryAge: Int?, accountOpeningYear: Boolean? ->
-        CommonClb.copy(
-            openingYearClb = obj.OPENING_YEAR_CLB as Double,
-            yearlyClb = obj.YEARLY_CLB as Double,
-            maxBeneficiaryAge = obj.MAX_BENEFICIARY_AGE as Int,
-        ).getTotalForAYear(income, beneficiaryAge ?: 0, accountOpeningYear ?: false)
-    }
-    return obj
-}
-
-@JsExport
-val CanadaLearningBond: dynamic = buildCanadaLearningBond()
-
-// ----- british-columbia-training-and-education-savings-grant.ts -----
-
-private fun buildBctesg(): dynamic {
-    val obj = js("{}")
-    obj.BENEFICIARY_AGE_ALLOCATION = CommonBctesg.beneficiaryAgeAllocation
-    obj.MAX_GRANT = CommonBctesg.maxGrant
-    obj.getTotalForAYear = { beneficiaryAge: Int ->
-        CommonBctesg.copy(
-            beneficiaryAgeAllocation = obj.BENEFICIARY_AGE_ALLOCATION as Int,
-            maxGrant = obj.MAX_GRANT as Double,
-        ).getTotalForAYear(beneficiaryAge)
-    }
-    return obj
-}
-
-@JsExport
-val BritishColumbiaTrainingAndEducationSavingsGrant: dynamic = buildBctesg()
 
 // ----- tuition-fees.ts -----
 

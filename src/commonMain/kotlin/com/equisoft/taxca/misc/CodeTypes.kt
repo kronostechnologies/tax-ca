@@ -1,5 +1,12 @@
 package com.equisoft.taxca.misc
 
+import kotlin.js.JsExport
+import kotlin.js.JsName
+
+@JsExport
+@JsName("FEDERAL_CODE")
+val FederalCode: String = Jurisdiction.CA.code
+
 enum class Jurisdiction(val code: String, val jurisdictionName: String) {
     CA("CA", "CANADA"),
     AB("AB", "ALBERTA"),

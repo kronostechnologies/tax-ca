@@ -1,8 +1,10 @@
 package com.equisoft.taxca.utils
 
+import kotlin.js.JsExport
 import kotlin.math.floor
 import kotlin.math.pow
 
+@JsExport
 fun clamp(num: Double, min: Double, max: Double): Double {
     if (num <= min) {
         return min
@@ -10,6 +12,7 @@ fun clamp(num: Double, min: Double, max: Double): Double {
     return if (num >= max) max else num
 }
 
+@JsExport
 fun roundToPrecision(value: Double, precision: Int = 0): Double {
     if (value.isNaN()) {
         return 0.0

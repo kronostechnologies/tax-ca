@@ -29,7 +29,7 @@
   ],
   "scripts": {
     "build": "./gradlew assembleNpmDist",
-    "compat": "tsc -p ts-compat && node ts-compat/export-inventory.cjs",
+    "compat": "tsc -p ts-compat && node ts-compat/export-inventory.cjs && node --test ts-compat/direct-exports.test.cjs",
     "prepublishOnly": "rm -rf dist/ && yarn build",
     "test": "./gradlew allTests"
   },

@@ -1,25 +1,23 @@
 # jsMain — the npm compatibility boundary
 
-This source set makes the Kotlin build a **drop-in continuation** of the historical
-TypeScript package. Files here use the **root package** (no `package` declaration) so
+Files here use the **root package** (no `package` declaration) so
 exports land flat at the module root, matching
 `import { CPP, getEffectiveRate } from '@equisoft/tax-ca'`.
 
-`DirectExports.kt` exports scalar values and functions directly from Kotlin common
-implementations. `*Facade.kt` files remain only for JS-specific adaptation: plain mutable
-objects, legacy property names, JS `Date`, object-method dispatch, or types that Kotlin
-2.3.21 cannot export directly.
+Exportable common declarations are annotated in `commonMain`. The package entry point
+re-exports them at the root. The remaining `*Facade.kt` files are migration work still
+to be replaced, not the desired final architecture.
 
 The Gradle build verifies the legacy top-level export inventory from
 `docs/kmp-migration/js-export-inventory.txt`. Direct-export migrations must preserve
 every listed name and its consumer-facing behavior, or add an explicit, reviewed
 entry to `docs/kmp-migration/next-version-migration-guide.md`.
 
-The facade's shape was driven by testing against the real consumers (kronos-fna,
+The remaining facade's shape was driven by testing against the real consumers (kronos-fna,
 fna-engine) — their test suites revealed usage patterns that value-equality checks
 cannot see. These are now hard rules:
 
-## Rules (violations break real consumers)
+## Rules for remaining legacy adapters
 
 1. **Exported data objects are plain JS objects** (`@JsExport val X: dynamic` built via
    `js("{}")`), never `@JsExport` class instances. Consumers spread them (`{ ...QPP }`)
@@ -29,9 +27,8 @@ cannot see. These are now hard rules:
    the established property order when changing facade objects.
 3. **Methods re-read the object's current property values on every call** (rebuild the
    common data class from the JS object, e.g. `Oas.copy(monthlyPaymentMax = o.MONTHLY_PAYMENT_MAX ...)`)
-   so consumer mutations affect computations, like legacy `this.X` reads did. **Income-tax
-   amount, total, and effective-rate calculations are the exception:** they delegate to
-   `commonMain` tax data and do not observe mutations to exported JS tax data.
+   so consumer mutations affect computations, like legacy `this.X` reads did. Direct
+   commonMain tax exports use common tax data instead; see the migration guide.
 4. **Methods dispatch through the object where legacy used `this.method()`**
    (see `OasFacade.kt`): consumer suites `jest.spyOn` individual methods and expect
    internal calls to hit the mock. Where legacy used closure-captured helpers instead
@@ -40,9 +37,8 @@ cannot see. These are now hard rules:
    objects); **structured outputs are fresh plain objects per call** (legacy
    `structuredClone` semantics — mutating a returned rate must not corrupt the source).
    Except for the delegated income-tax amount, total, and effective-rate calculations,
-   functions that legacy read from module state at call time (e.g. tax data readers)
-   must read the exported object's *current* state, not a snapshot. This exception does
-   not weaken runtime mutation behavior for other JS APIs.
+   functions that remain in the facade and legacy read from module state at call time
+   (e.g. tax data readers) must read the exported object's *current* state.
 6. **JS `Date` converts at the boundary** via `toLocalDateUtc()` (UTC fields, like the
    legacy code); `now()` keeps the legacy `NODE_ENV === 'test'` frozen-clock hook;
    `resetTime` keeps its legacy *local-time* semantics. `OAS.validateRequestDate`
