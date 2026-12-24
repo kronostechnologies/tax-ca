@@ -43,9 +43,8 @@ when refundable credits exceed the tax remaining after non-refundable credits.
 before combining them, so refundable reimbursements do not reduce the other
 jurisdiction's tax or make the total tax negative. The total may be zero.
 
-The npm package continues the historical TypeScript library's export names, object
-shapes, and function signatures. Its TypeScript declarations are checked against the
-consumer import surface, while tax data and calculation behavior are tested in Kotlin.
+The npm package exposes TypeScript declarations for its public API. Tax data and
+calculation behavior are tested in Kotlin on both JVM and Node.
 
 ## Installation & usage — Maven (Kotlin / JVM)
 
@@ -136,7 +135,6 @@ Build and test everything (JVM + JS targets):
 ```
 ./gradlew build          # compile all targets, run the test suite on JVM and Node
 yarn build               # assemble the npm package into dist/
-yarn compat              # TypeScript consumer-surface check (see below)
 ```
 
 Yearly data revisions follow the workflow in [src/README.md](src/README.md); update the
@@ -151,7 +149,6 @@ Focused READMEs live next to what they document:
 | [src/README.md](src/README.md) | Architecture (source sets), commonMain conventions, **yearly data revision workflow** |
 | [src/jsMain/README.md](src/jsMain/README.md) | The npm compatibility facade: plain-object rules, mutation/spyOn semantics, adding an export |
 | [src/jvmMain/README.md](src/jvmMain/README.md) | **The numeric policy (Double vs BigDecimal)**, `toDecimal()`, BigDecimal-exact variants, java.time overloads |
-| [ts-compat/README.md](ts-compat/README.md) | Strict TypeScript check of the npm consumer import surface |
 | [dts/README.md](dts/README.md) | The TypeScript declaration overlay and patch mechanism |
 | [docs/kmp-migration/README.md](docs/kmp-migration/README.md) | Migration history, decisions (D1–D6), validation summary, open items |
 
